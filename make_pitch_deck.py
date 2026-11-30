@@ -77,7 +77,7 @@ class Canvas:
         color = (0.78, 0.87, 0.80) if dark else (0.48, 0.56, 0.50)
         self.line(56, 40, 904, 40, (0.28, 0.44, 0.35) if dark else COLORS["line"], 0.7)
         self.text(58, 22, "BOLKHATA  /  ROUND 2 PROTOTYPE", 8, color, True)
-        self.text(873, 22, f"{page:02d} / 05", 8, color, True)
+        self.text(873, 22, f"{page:02d} / 06", 8, color, True)
 
     def header(self, kicker, title, subtitle=""):
         self.label(58, 493, kicker)
@@ -142,7 +142,7 @@ def build_slides():
     # Slide 3 - Core flow.
     c = new_light_slide("02  /  The product", "One useful voice flow, end to end", "The seller stays in control: the app proposes a ledger entry; the seller confirms it.")
     cards = [
-        (58, "1. Speak", "Say: 'Rafiq ko 500 rupaye udhaar, Friday ko yaad dilana.' BolKhata reads the phrase back."),
+        (58, "1. Speak", "Try: 'Rafiq ko 500 rupaye udhaar.' The prototype includes English, Hindi, Hinglish, and Marathi; BolKhata reads it back."),
         (274, "2. Review", "Hear and edit the type, customer, amount and reminder date. Nothing is saved until the seller confirms."),
         (490, "3. Confirm", "Save only after confirmation. BolKhata speaks a receipt, then updates the local balance and reminders."),
         (706, "4. Recall", "Ask by voice or text: 'Who still owes me money?' Hear or read a short ledger answer."),
@@ -172,23 +172,45 @@ def build_slides():
     c.footer(4, dark=True)
     slides.append(c)
 
-    # Slide 5 - Launch and measurable targets.
-    c = new_light_slide("04  /  Pilot and launch", "Test the workflow before scaling", "Targets to learn from - not results already measured.")
-    card(c, 58, 142, 390, 268, "First 30 days", tint=COLORS["white"], accent=COLORS["green2"])
-    c.label(80, 361, "01  Learn")
-    c.paragraph(80, 340, "Speak with 5-10 local sellers about their current udhaar notes, languages, privacy expectations, and moments when an entry gets missed.", width=48, size=11, color=COLORS["ink"], leading=16)
-    c.label(80, 266, "02  Test")
-    c.paragraph(80, 245, "Observe a seller using the voice-entry and balance-retrieval flow. Record actual completion time and corrections; do not claim test outcomes before running the pilot.", width=48, size=11, color=COLORS["ink"], leading=16)
-    c.label(80, 184, "03  Iterate")
-    c.paragraph(80, 163, "Fix common errors and retest. Seek local market partners only if sellers show real interest.", width=48, size=11, color=COLORS["ink"], leading=16)
-    card(c, 470, 142, 432, 268, "Success signals and main risk", tint=COLORS["white"], accent=COLORS["gold"])
-    c.label(492, 361, "Pilot targets")
-    c.paragraph(492, 340, "- At least 8 of 10 test phrases interpreted with the right transaction details on first pass.\n\n- At least 4 of 5 sellers retrieve a balance without help in under 30 seconds.", width=50, size=11, color=COLORS["ink"], leading=16)
-    c.label(492, 248, "Main risk")
-    c.paragraph(492, 227, "A wrong name, amount, or date can damage trust. Mitigate with read-back, confirmation, easy edits, fictional data in demos, and user testing before real records.", width=50, size=11, color=COLORS["ink"], leading=16)
-    c.rect(58, 83, 844, 36, COLORS["palegold"])
-    c.text(74, 97, "Launch path: validate locally -> improve the core flow -> grow only if sellers choose to keep using it.", size=10, color=COLORS["ink"], bold=True)
+    # Slide 5 - Stage-gated launch roadmap: phone first, optional soundbox later.
+    c = new_light_slide("04  /  Proposed launch roadmap", "Phone-first launch; QR soundbox later", "Stage-gated plan only - no hardware, payment partner, or pilot is secured.")
+    card(c, 58, 120, 264, 286, "Phase 0 / Validate", tint=COLORS["white"], accent=COLORS["gold"])
+    c.paragraph(76, 347, "Talk with 5-10 Mumbai sellers about their udhaar workflow, languages, trust needs, and moments when entries get missed. Observe how they use a phone today.", width=33, size=10, color=COLORS["ink"], leading=14)
+    c.label(76, 245, "Gate to build")
+    c.paragraph(76, 225, "Document the top workflow and privacy needs; invite willing sellers to test. These conversations are planned, not completed.", width=33, size=10, color=COLORS["muted"], leading=14)
+
+    card(c, 348, 120, 264, 286, "Phase 1 / Phone app", tint=COLORS["white"], accent=COLORS["green2"])
+    c.paragraph(366, 347, "Build an Android-first app or installable PWA. Use the phone mic and speaker, typed fallback, editable review, and a local ledger. No new device to buy.", width=33, size=10, color=COLORS["ink"], leading=14)
+    c.label(366, 245, "Small pilot")
+    c.paragraph(366, 225, "Test with 5-10 sellers in one Mumbai market. Keep UPI payments outside the app at this stage; the current prototype does not process payments.", width=33, size=10, color=COLORS["muted"], leading=14)
+
+    card(c, 638, 120, 264, 286, "Phase 2 / Optional device", tint=COLORS["white"], accent=COLORS["blue"])
+    c.paragraph(656, 347, "After phone adoption, prototype an app-paired QR-speaker. The phone app can control it or run alone. Customers scan the merchant UPI QR; setup and pairing use a separate code.", width=33, size=10, color=COLORS["ink"], leading=14)
+    c.label(656, 245, "Payment safety")
+    c.paragraph(656, 225, "Announce a payment only from a verified provider confirmation, through a suitable partner. Otherwise, keep payment and udhaar records separate.", width=33, size=10, color=COLORS["muted"], leading=14)
+
+    c.rect(58, 72, 844, 34, COLORS["palegold"])
+    c.text(74, 85, "Build gates: repeat use + trusted records + willingness to pay before buying device inventory or expanding.", size=10, color=COLORS["ink"], bold=True)
     c.footer(5)
+    slides.append(c)
+
+    # Slide 6 - Go-to-market, revenue hypotheses, and measurable gates.
+    c = new_light_slide("05  /  Business model and growth", "Earn trust; expand one market at a time", "Revenue, retention, and hardware economics are hypotheses to test - not established results.")
+    card(c, 58, 132, 264, 278, "Reach sellers", tint=COLORS["white"], accent=COLORS["green2"])
+    c.paragraph(76, 348, "Start with founder-led demos in one Mumbai market. Invite vendors through local market groups, associations, and seller referrals; onboard in the languages they use.", width=33, size=10, color=COLORS["ink"], leading=14)
+    c.paragraph(76, 245, "Keep support practical: short setup, clear privacy, and an easy phone-only path. Early costs to test: app build, onboarding, support, and secure hosting. Delay hardware spend until demand is real.", width=33, size=10, color=COLORS["muted"], leading=14)
+
+    card(c, 348, 132, 264, 278, "Revenue hypotheses", tint=COLORS["white"], accent=COLORS["gold"])
+    c.paragraph(366, 348, "Test a free basic ledger against a low-cost subscription for optional backup, multi-device access, and reminders. No price is set until sellers show willingness to pay.", width=33, size=10, color=COLORS["ink"], leading=14)
+    c.paragraph(366, 245, "If useful, test device sale or rental after reliability and repair costs are known. Payment income is not assumed; any later integration needs a qualified partner and review.", width=33, size=10, color=COLORS["muted"], leading=14)
+
+    card(c, 638, 132, 264, 278, "Measure before scaling", tint=COLORS["white"], accent=COLORS["blue"])
+    c.paragraph(656, 348, "Proposed targets: 8/10 test phrases with correct details on first pass; 4/5 sellers retrieve a balance unaided in under 30 seconds.", width=33, size=10, color=COLORS["ink"], leading=14)
+    c.paragraph(656, 245, "Also track weekly repeat use, corrections, setup success, retention, and willingness to pay. If targets miss, fix the workflow and retest before hardware spend.", width=33, size=10, color=COLORS["muted"], leading=14)
+
+    c.rect(58, 75, 844, 38, COLORS["pale"])
+    c.paragraph(74, 99, "QR guardrail: payment QR and device-pairing QR are distinct; payment audio requires a verified partner event. BolKhata does not hold funds.", width=105, size=9, color=COLORS["ink"], leading=11, bold=True)
+    c.footer(6)
     slides.append(c)
 
     return slides

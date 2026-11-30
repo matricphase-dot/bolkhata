@@ -90,6 +90,16 @@ const tests = [
     },
   },
   {
+    name: 'Dedicated Roman-script Hinglish sample with a weekday reminder',
+    phrase: 'Rahul ko paanch sau rupaye udhaar diya, Friday ko yaad dilana',
+    check: (entry) => {
+      assert.equal(entry.type, 'credit');
+      assert.equal(entry.amount, 500);
+      assert.equal(entry.customer, 'Rahul');
+      assert.ok(entry.dueDate);
+    },
+  },
+  {
     name: 'Spoken Hindi amount words',
     phrase: 'राहुल को पाँच सौ रुपये उधार, शुक्रवार को याद दिलाना',
     check: (entry) => {
@@ -97,6 +107,34 @@ const tests = [
       assert.equal(entry.amount, 500);
       assert.equal(entry.customer, 'राहुल');
       assert.ok(entry.dueDate);
+    },
+  },
+  {
+    name: 'Marathi credit with attached customer suffix and Friday reminder',
+    phrase: 'राहुलला पाचशे रुपये उधारी दिली, शुक्रवारी आठवण करून द्या',
+    check: (entry) => {
+      assert.equal(entry.type, 'credit');
+      assert.equal(entry.amount, 500);
+      assert.equal(entry.customer, 'राहुल');
+      assert.ok(entry.dueDate);
+    },
+  },
+  {
+    name: 'Marathi payment with attached customer suffix and number words',
+    phrase: 'मीनाकडून तीनशे रुपये मिळाले',
+    check: (entry) => {
+      assert.equal(entry.type, 'payment');
+      assert.equal(entry.amount, 300);
+      assert.equal(entry.customer, 'मीना');
+    },
+  },
+  {
+    name: 'Marathi sale with Devanagari digits',
+    phrase: 'आज १२० रुपये विक्री झाली',
+    check: (entry) => {
+      assert.equal(entry.type, 'sale');
+      assert.equal(entry.amount, 120);
+      assert.equal(entry.customer, '');
     },
   },
   {

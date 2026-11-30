@@ -1,0 +1,12 @@
+{
+  "name": "bolkhata-prototype",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Voice-first khata prototype for small neighborhood shops",
+  "scripts": {
+    "test": "node tests/parser-smoke.js && node tests/ui-smoke.js"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

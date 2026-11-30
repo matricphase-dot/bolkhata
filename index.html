@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#f4f6f0">
   <title>BolKhata — Your daily hisaab, spoken</title>
   <style>
+    @font-face { font-family: "Noto Sans Devanagari"; src: url("assets/fonts/noto-sans-devanagari-400.woff2") format("woff2"); font-style: normal; font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Noto Sans Devanagari"; src: url("assets/fonts/noto-sans-devanagari-700.woff2") format("woff2"); font-style: normal; font-weight: 700; font-display: swap; }
     :root {
       --paper: #f4f6f0;
       --surface: #ffffff;
@@ -31,7 +33,7 @@
       background:
         radial-gradient(ellipse at 12% 0%, rgba(217, 241, 191, .24), transparent 31rem),
         var(--paper);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: Inter, "Noto Sans Devanagari", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       font-size: 15px;
       line-height: 1.45;
     }
@@ -120,6 +122,8 @@
     .voice-head h2 { margin: 6px 0 4px; font-size: 23px; letter-spacing: -.8px; }
     .voice-head p { margin: 0; max-width: 410px; color: rgba(241,249,239,.7); font-size: 12px; }
     .voice-language-tag { padding: 7px 9px; border: 1px solid rgba(229,248,221,.2); border-radius: 20px; color: #d4e7cc; font-size: 9px; font-weight: 750; white-space: nowrap; }
+    .speech-voice-status { position: relative; z-index: 1; margin: -8px 0 13px; padding: 7px 10px; border: 1px solid rgba(255,224,159,.28); border-radius: 10px; color: #fff0cf; background: rgba(116,76,24,.28); font-size: 10px; }
+    .speech-voice-status[hidden] { display: none; }
     .mic-area { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; margin: 20px 0 17px; padding: 14px 16px; border: 1px solid rgba(221,241,220,.12); border-radius: 17px; background: rgba(6,40,29,.19); }
     .mic-button {
       position: relative; flex: 0 0 54px; width: 54px; height: 54px; display: grid; place-items: center; border: 0; border-radius: 18px;
@@ -320,6 +324,7 @@
           <select id="voiceLanguage" aria-label="Choose voice input language">
             <option value="en-IN">English</option>
             <option value="hi-IN">हिन्दी</option>
+            <option value="hi-Latn-IN">Hinglish</option>
             <option value="mr-IN">मराठी</option>
           </select>
         </label>
@@ -362,7 +367,7 @@
           <section class="voice-card card" aria-labelledby="voiceTitle">
             <div class="voice-head">
               <div><div class="eyebrow">01 / MAKE AN ENTRY</div><h2 id="voiceTitle">Say it naturally.</h2><p>Speak a sale, udhaar, or payment. BolKhata reads back the draft; nothing saves until you confirm.</p></div>
-              <span class="voice-language-tag">HINDI · MARATHI · ENGLISH</span>
+              <span class="voice-language-tag" id="voiceLanguageTag">ENGLISH MODE</span>
             </div>
             <div class="mic-area">
               <button class="mic-button" id="micButton" type="button" aria-label="Start voice entry" title="Start voice entry">
@@ -374,13 +379,14 @@
               <div class="mic-copy"><strong id="micLabel">Tap to speak</strong><span id="micStatus">I’ll read back what I heard; you confirm before saving.</span></div>
               <div class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
+            <div class="speech-voice-status" id="speechVoiceStatus" aria-live="polite" hidden></div>
             <label class="field-label" for="entryInput">OR TYPE WHAT YOU’D SAY</label>
-            <textarea class="entry-textarea" id="entryInput" placeholder="“Rafiq ko ₹250 udhaar, Friday ko yaad dilana”" spellcheck="false"></textarea>
+            <textarea class="entry-textarea" id="entryInput" placeholder="“Rafiq owes ₹250; remind me Friday”" spellcheck="false"></textarea>
             <div class="voice-examples" aria-label="Try a sample phrase">
               <span class="example-label">Try one</span>
-              <button class="example-chip" type="button" data-phrase="Rafiq ko ₹250 udhaar, Friday ko yaad dilana">+ Add udhaar</button>
-              <button class="example-chip" type="button" data-phrase="Aaj ₹1,200 ki bikri hui">+ Log a sale</button>
-              <button class="example-chip" type="button" data-phrase="Meena ne ₹300 de diye">+ Record payment</button>
+              <button class="example-chip" type="button" data-phrase="Rafiq owes ₹250, remind me Friday">+ Add udhaar</button>
+              <button class="example-chip" type="button" data-phrase="Today's sales were ₹1,200">+ Log a sale</button>
+              <button class="example-chip" type="button" data-phrase="Meena paid ₹300">+ Record payment</button>
             </div>
             <div class="voice-actions">
               <span class="voice-footnote">Nothing is added until you confirm it.</span>
@@ -476,6 +482,13 @@
         const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + days); return dateOnly(d);
       };
       const money = (amount) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Math.round(Number(amount) || 0));
+      const formatVoiceMoney = (amount, language) => new Intl.NumberFormat(['hi-IN', 'mr-IN'].includes(language) ? language : 'en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Math.round(Number(amount) || 0));
+      const formatVoiceDate = (iso, language, options = { weekday: 'long', day: 'numeric', month: 'long' }) => {
+        if (!iso) return '';
+        const [y, m, d] = iso.split('-').map(Number);
+        const locale = ['hi-IN', 'mr-IN'].includes(language) ? language : 'en-IN';
+        return new Intl.DateTimeFormat(locale, options).format(new Date(y, m - 1, d));
+      };
       const makeId = () => (window.crypto && crypto.randomUUID ? crypto.randomUUID() : `bk-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`);
       const fmtDate = (iso, options = { day: 'numeric', month: 'short' }) => {
         if (!iso) return '';
@@ -515,6 +528,7 @@
       let recognition = null;
       let recording = false;
       let toastTimer = null;
+      let speechVoiceStatusTimer = null;
       let lastAnswer = '';
       let voiceRepliesEnabled = true;
       try { voiceRepliesEnabled = localStorage.getItem('bolkhata-voice-replies') !== 'off'; } catch (error) { /* Voice replies can still work without storage. */ }
@@ -631,6 +645,8 @@
       }
       function extractCustomer(source) {
         const name = "([\\p{L}][\\p{L}\\p{M}'-]*(?:\\s+[\\p{L}][\\p{L}\\p{M}'-]*)?)";
+        const attachedMarathi = source.match(/^\s*([\p{L}][\p{L}\p{M}'-]*?)(?:कडून|ला|ने)\s+(?=\S)/iu);
+        if (attachedMarathi && !/^(मी|आम्ही|तुम्ही|तो|ती|ते)$/u.test(attachedMarathi[1])) return attachedMarathi[1].trim();
         const direct = source.match(new RegExp(`^\\s*(?:please\\s+)?${name}\\s+(?:ko|को|ला|ne|ने|owes?|borrowed|lent|gave|sent|paid|received|repaid)(?=\\s|[,.;!]|$)`, 'iu'));
         if (direct && !/^(i|we|you|he|she|they|me|us|them|someone|customer)$/i.test(direct[1])) return direct[1].replace(/^(please|add|log|record)\s+/i, '').trim();
         const actionName = "([\\p{L}][\\p{L}\\p{M}'-]*)";
@@ -677,7 +693,7 @@
           'दोन': 2, 'पाच': 5, 'सहा': 6, 'नऊ': 9, 'दहा': 10, 'अकरा': 11, 'बारा': 12, 'तेरा': 13,
           'चौदा': 14, 'पंधरा': 15, 'सोळा': 16, 'सतरा': 17, 'अठरा': 18, 'एकोणीस': 19, 'वीस': 20,
           'चाळीस': 40, 'पन्नास': 50, 'ऐंशी': 80, 'नव्वद': 90,
-          'तीनशे': 300, 'चारशे': 400, 'पाचशे': 500, 'सहाशे': 600, 'सातशे': 700, 'आठशे': 800, 'नऊशे': 900
+          'दोनशे': 200, 'तीनशे': 300, 'चारशे': 400, 'पाचशे': 500, 'सहाशे': 600, 'सातशे': 700, 'आठशे': 800, 'नऊशे': 900
         }));
         const hundreds = new Set(['hundred', 'sau', 'so', 'सौ', 'शंभर']);
         const scales = new Map([['thousand', 1000], ['thousands', 1000], ['hazaar', 1000], ['hazar', 1000], ['हजार', 1000], ['हज़ार', 1000], ['lakh', 100000], ['lakhs', 100000], ['lac', 100000], ['लाख', 100000], ['crore', 10000000], ['करोड़', 10000000], ['कोटी', 10000000]]);
@@ -711,8 +727,8 @@
         const source = normalizeDigits(raw).trim();
         const lower = source.toLocaleLowerCase();
         const credit = /\b(udhaar|credit|loan|borrow|borrowed|borrowing|lend|lent|owe|owes|owing|baaki|baki)\b|उधार|उधारी|बाकी|बकाया/u.test(lower);
-        const explicitPayment = /\b(payment|paid|received|repaid|vasool|jama|collected)\b|de diye|mil gaye|दिए|दिये|दिले|जमा/u.test(lower);
-        const genericTransfer = /\b(gave|sent)\b/u.test(lower);
+        const explicitPayment = /\b(payment|paid|received|repaid|vasool|jama|collected)\b|mil gaye|मिल गए|मिल गये|जमा|मिळाले|मिळाली|मिळाला/u.test(lower);
+        const genericTransfer = /\b(gave|sent)\b|de diye|दिए|दिये|दिले|दिली|दिला|दिया/u.test(lower);
         const payment = explicitPayment || (genericTransfer && !credit);
         const type = payment ? 'payment' : credit ? 'credit' : 'sale';
         const explicit = source.match(/(?:₹|rs\.?|rupees?|rupaye|rupaya|rupiya|रुपये|रुपए|रु\.?)\s*([\d,]+)/iu) || source.match(/([\d,]+)\s*(?:rs\.?|rupees?|rupaye|rupaya|rupiya|रुपये|रुपए|रु\.?)/iu);
@@ -734,40 +750,110 @@
       }
       function spokenDraftSummary(parsed) {
         const language = $('voiceLanguage').value;
-        const amount = money(parsed.amount);
-        const customer = parsed.customer || (language === 'hi-IN' ? 'ग्राहक' : language === 'mr-IN' ? 'ग्राहक' : 'the customer');
-        const due = parsed.dueDate ? fmtDate(parsed.dueDate, { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+        const amount = formatVoiceMoney(parsed.amount, language);
+        const customer = parsed.customer || (['hi-IN', 'mr-IN'].includes(language) ? 'ग्राहक' : language === 'hi-Latn-IN' ? 'customer' : 'the customer');
+        const due = parsed.dueDate ? formatVoiceDate(parsed.dueDate, language) : '';
         if (language === 'hi-IN') {
           const kind = parsed.type === 'credit' ? 'उधार' : parsed.type === 'payment' ? 'भुगतान' : 'बिक्री';
           const detail = parsed.type === 'sale' ? `${amount} की बिक्री` : `${customer} के लिए ${amount} का ${kind}`;
           return `मैंने ${detail} सुना${due ? `, ${due} को याद दिलाना है` : ''}। कृपया विवरण जांचें। पुष्टि करने तक कुछ भी सेव नहीं होगा।`;
         }
-        if (language === 'mr-IN') {
-          const kind = parsed.type === 'credit' ? 'उधार' : parsed.type === 'payment' ? 'पेमेंट' : 'विक्री';
-          const detail = parsed.type === 'sale' ? `${amount} ची विक्री` : `${customer} साठी ${amount} चे ${kind}`;
-          return `मी ${detail} ऐकलं${due ? `, ${due} रोजी आठवण` : ''}. कृपया तपासा. तुम्ही पुष्टी करेपर्यंत काहीही सेव्ह होणार नाही.`;
+        if (language === 'hi-Latn-IN') {
+          const detail = parsed.type === 'sale' ? `${amount} ki sale` : parsed.type === 'payment' ? `${customer} se ${amount} payment receive hua` : `${customer} ko ${amount} udhaar diya`;
+          return `Maine ${detail} suna${due ? `, ${due} ko reminder set karna hai` : ''}. Details check kar lein. Aap confirm karenge tabhi save hoga.`;
         }
-        const kind = parsed.type === 'credit' ? 'udhaar entry' : parsed.type === 'payment' ? 'payment received' : 'sale';
+        if (language === 'mr-IN') {
+          const detail = parsed.type === 'sale' ? `${amount} ची विक्री` : parsed.type === 'payment' ? `${customer}कडून ${amount} मिळाले` : `${customer}ला ${amount} ची उधारी`;
+          return `मसुदा: ${detail}${due ? `; ${due} रोजी आठवण` : ''}. कृपया तपासा. तुमच्या पुष्टीशिवाय काहीही सेव्ह होणार नाही.`;
+        }
+        const kind = parsed.type === 'credit' ? 'credit entry' : parsed.type === 'payment' ? 'payment received' : 'sale';
         const person = parsed.type === 'sale' ? '' : ` for ${customer}`;
         return `I heard a ${kind} of ${amount}${person}${due ? `, reminder ${due}` : ''}. Please check the details. Nothing is saved until you confirm.`;
       }
       function spokenSavedSummary(entry) {
         const language = $('voiceLanguage').value;
-        const amount = money(entry.amount);
-        const due = entry.dueDate ? fmtDate(entry.dueDate, { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+        const amount = formatVoiceMoney(entry.amount, language);
+        const due = entry.dueDate ? formatVoiceDate(entry.dueDate, language) : '';
         if (language === 'hi-IN') {
           if (entry.type === 'credit') return `${entry.customer} के लिए ${amount} का उधार सेव हो गया${due ? `। ${due} को याद दिलाना है` : ''}।`;
           if (entry.type === 'payment') return `${entry.customer} से ${amount} का भुगतान दर्ज हो गया।`;
           return `${amount} की बिक्री दर्ज हो गई।`;
         }
+        if (language === 'hi-Latn-IN') {
+          if (entry.type === 'credit') return `${entry.customer} ke naam ${amount} ka udhaar save ho gaya${due ? `, ${due} ko reminder hai` : ''}.`;
+          if (entry.type === 'payment') return `${entry.customer} se ${amount} ka payment record ho gaya.`;
+          return `${amount} ki sale record ho gayi.`;
+        }
         if (language === 'mr-IN') {
-          if (entry.type === 'credit') return `${entry.customer} साठी ${amount} ची उधारी सेव्ह झाली${due ? `। ${due} रोजी आठवण` : ''}.`;
-          if (entry.type === 'payment') return `${entry.customer} कडून ${amount} चा पेमेंट नोंदवला.`;
+          if (entry.type === 'credit') return `${entry.customer}च्या खात्यात ${amount} ची उधारी नोंदवली${due ? `। ${due} रोजी आठवण` : ''}.`;
+          if (entry.type === 'payment') return `${entry.customer}कडून ${amount} मिळाले.`;
           return `${amount} ची विक्री नोंदवली.`;
         }
-        if (entry.type === 'credit') return `Saved ${amount} udhaar for ${entry.customer}${due ? `, reminder ${due}` : ''}.`;
+        if (entry.type === 'credit') return `Saved a ${amount} credit entry for ${entry.customer}${due ? `, reminder ${due}` : ''}.`;
         if (entry.type === 'payment') return `Recorded a ${amount} payment from ${entry.customer}.`;
         return `Recorded a sale of ${amount}.`;
+      }
+      const voiceLanguageDemos = {
+        'en-IN': {
+          examples: [
+            { label: '+ Add credit', phrase: 'Rafiq owes ₹250, remind me Friday' },
+            { label: '+ Log a sale', phrase: "Today's sales were ₹1,200" },
+            { label: '+ Record payment', phrase: 'Meena paid ₹300' }
+          ],
+          questions: ['Who still owes me money?', 'How much did I sell today?'],
+          entryPlaceholder: '“Rafiq owes ₹250; remind me Friday”',
+          questionPlaceholder: 'Ask about your khata…'
+        },
+        'hi-IN': {
+          examples: [
+            { label: '+ उधार जोड़ें', phrase: 'राहुल को पाँच सौ रुपये उधार, शुक्रवार को याद दिलाना' },
+            { label: '+ बिक्री जोड़ें', phrase: 'आज ₹1,200 की बिक्री हुई' },
+            { label: '+ भुगतान दर्ज करें', phrase: 'मीना ने ₹300 दे दिए' }
+          ],
+          questions: ['किसका उधार बाकी है?', 'आज कितनी बिक्री हुई?'],
+          entryPlaceholder: '“राहुल को पाँच सौ रुपये उधार, शुक्रवार को याद दिलाना”',
+          questionPlaceholder: 'अपने खाते के बारे में पूछें…'
+        },
+        'hi-Latn-IN': {
+          examples: [
+            { label: '+ Udhaar add karein', phrase: 'Rahul ko paanch sau rupaye udhaar diya, Friday ko yaad dilana' },
+            { label: '+ Sale likhein', phrase: 'Aaj ₹1,200 ki sale hui' },
+            { label: '+ Payment note karein', phrase: 'Meena ne ₹300 payment diya' }
+          ],
+          questions: ['Kis ka udhaar baaki hai?', 'Aaj kitni sale hui?'],
+          entryPlaceholder: '“Rahul ko paanch sau rupaye udhaar diya, Friday ko yaad dilana”',
+          questionPlaceholder: 'Apne khate ke baare mein poochhein…'
+        },
+        'mr-IN': {
+          examples: [
+            { label: '+ उधारी नोंदवा', phrase: 'राहुलला पाचशे रुपये उधारी दिली, शुक्रवारी आठवण करून द्या' },
+            { label: '+ विक्री नोंदवा', phrase: 'आज १२० रुपये विक्री झाली' },
+            { label: '+ पैसे मिळाले', phrase: 'मीनाकडून तीनशे रुपये मिळाले' }
+          ],
+          questions: ['कोणाची उधारी बाकी आहे?', 'आजची विक्री किती झाली?'],
+          entryPlaceholder: '“राहुलला पाचशे रुपये उधारी दिली, शुक्रवारी आठवण करून द्या”',
+          questionPlaceholder: 'तुमच्या खात्याबद्दल विचारा…'
+        }
+      };
+      function updateLanguageDemoSamples() {
+        const language = $('voiceLanguage').value;
+        const demo = voiceLanguageDemos[language] || voiceLanguageDemos['en-IN'];
+        const languageLabels = { 'en-IN': 'ENGLISH MODE', 'hi-IN': 'HINDI MODE', 'hi-Latn-IN': 'HINGLISH MODE', 'mr-IN': 'MARATHI MODE' };
+        $('voiceLanguageTag').textContent = languageLabels[language] || 'ENGLISH MODE';
+        document.querySelectorAll('.example-chip').forEach((button, index) => {
+          const sample = demo.examples[index];
+          if (!sample) return;
+          button.textContent = sample.label;
+          button.dataset.phrase = sample.phrase;
+        });
+        document.querySelectorAll('.question-chip').forEach((button, index) => {
+          const query = demo.questions[index];
+          if (!query) return;
+          if (button.firstChild && button.firstChild.nodeType === 3) button.firstChild.nodeValue = query;
+          button.dataset.query = query;
+        });
+        $('entryInput').placeholder = demo.entryPlaceholder;
+        $('questionInput').placeholder = demo.questionPlaceholder;
       }
       function reviewEntry() {
         const raw = $('entryInput').value.trim();
@@ -813,7 +899,8 @@
       function answerQuestion(question) {
         const q = question.toLocaleLowerCase();
         const language = $('voiceLanguage').value;
-        const say = (english, hindi, marathi) => language === 'hi-IN' ? hindi : language === 'mr-IN' ? marathi : english;
+        const amountText = (value) => formatVoiceMoney(value, language);
+        const say = (english, hindi, marathi, hinglish) => language === 'hi-IN' ? hindi : language === 'mr-IN' ? marathi : language === 'hi-Latn-IN' ? hinglish : english;
         const balances = formatCustomerBalances();
         const totalOwed = balances.reduce((sum, item) => sum + item.amount, 0);
         const todaySales = entries.filter((entry) => entry.type === 'sale' && isToday(entry.createdAt));
@@ -825,23 +912,23 @@
         const balanceQuestion = /\b(udhaar|outstanding|balance|owed|baaki|baki|total)\b|उधार|उधारी|बाकी|बकाया|थकबाकी/u.test(q);
         const salesQuestion = /\b(sale|sales|sold|bikri|bika|becha|revenue|income|today|aaj)\b|बिक्री|विक्री/u.test(q);
         if (whoQuestion) {
-          if (!balances.length) return say('No customer has an outstanding udhaar balance.', 'अभी किसी ग्राहक का उधार बाकी नहीं है।', 'सध्या कोणत्याही ग्राहकाची उधारी बाकी नाही.');
-          const names = balances.map((item) => `${item.name}, ${money(item.amount)}`).join('; ');
-          return say(`Still owed: ${names}. Total ${money(totalOwed)}.`, `उधार बाकी है: ${names}। कुल ${money(totalOwed)}।`, `उधारी बाकी आहे: ${names}. एकूण ${money(totalOwed)}.`);
+          if (!balances.length) return say('No customer has an outstanding udhaar balance.', 'अभी किसी ग्राहक का उधार बाकी नहीं है।', 'सध्या कोणत्याही ग्राहकाची उधारी बाकी नाही.', 'Abhi kisi customer ka udhaar baaki nahi hai.');
+          const names = balances.map((item) => `${item.name}, ${amountText(item.amount)}`).join('; ');
+          return say(`Still owed: ${names}. Total ${amountText(totalOwed)}.`, `उधार बाकी है: ${names}। कुल ${amountText(totalOwed)}।`, `उधारी बाकी आहे: ${names}. एकूण ${amountText(totalOwed)}.`, `Udhaar baaki hai: ${names}. Total ${amountText(totalOwed)}.`);
         }
         if (dueQuestion) {
-          if (!dues.length) return say('No udhaar is due today.', 'आज कोई उधार बाकी या देय नहीं है।', 'आज कोणतीही उधारी देय नाही.');
-          const names = dues.map((item) => `${item.name}, ${money(item.amount)}`).join('; ');
-          return say(`Follow up today: ${names}. Total ${money(dueTotal)}.`, `आज फॉलो-अप करें: ${names}। कुल ${money(dueTotal)}।`, `आज पाठपुरावा करा: ${names}. एकूण ${money(dueTotal)}.`);
+          if (!dues.length) return say('No udhaar is due today.', 'आज कोई उधार बाकी या देय नहीं है।', 'आज कोणतीही उधारी देय नाही.', 'Aaj koi udhaar due nahi hai.');
+          const names = dues.map((item) => `${item.name}, ${amountText(item.amount)}`).join('; ');
+          return say(`Follow up today: ${names}. Total ${amountText(dueTotal)}.`, `आज फॉलो-अप करें: ${names}। कुल ${amountText(dueTotal)}।`, `आज पाठपुरावा करा: ${names}. एकूण ${amountText(dueTotal)}.`, `Aaj follow-up karein: ${names}. Total ${amountText(dueTotal)}.`);
         }
         if (balanceQuestion) {
-          if (!balances.length) return say('There is no outstanding udhaar.', 'अभी कोई बकाया उधार नहीं है।', 'सध्या कोणतीही उधारी बाकी नाही.');
-          return say(`Total outstanding is ${money(totalOwed)} from ${balances.length} customers.`, `${balances.length} ग्राहकों से कुल बकाया ${money(totalOwed)} है।`, `${balances.length} ग्राहकांकडून एकूण ${money(totalOwed)} येणे आहे.`);
+          if (!balances.length) return say('There is no outstanding udhaar.', 'अभी कोई बकाया उधार नहीं है।', 'सध्या कोणतीही उधारी बाकी नाही.', 'Abhi koi outstanding udhaar nahi hai.');
+          return say(`Total outstanding is ${amountText(totalOwed)} from ${balances.length} customers.`, `${balances.length} ग्राहकों से कुल बकाया ${amountText(totalOwed)} है।`, `${balances.length} ग्राहकांकडून एकूण ${amountText(totalOwed)} येणे आहे.`, `Total outstanding ${amountText(totalOwed)} hai, ${balances.length} customers se.`);
         }
         if (salesQuestion) {
-          return say(`Today’s recorded sales are ${money(salesTotal)} from ${todaySales.length} ${todaySales.length === 1 ? 'entry' : 'entries'}.`, `आज की दर्ज बिक्री ${money(salesTotal)} है, ${todaySales.length} एंट्री से।`, `आजची नोंदवलेली विक्री ${money(salesTotal)} आहे, ${todaySales.length} नोंदींमधून.`);
+          return say(`Today’s recorded sales are ${amountText(salesTotal)} from ${todaySales.length} ${todaySales.length === 1 ? 'entry' : 'entries'}.`, `आज की दर्ज बिक्री ${amountText(salesTotal)} है, ${todaySales.length} एंट्री से।`, `आजची नोंदवलेली विक्री ${amountText(salesTotal)} आहे, ${todaySales.length} नोंदींमधून.`, `Aaj ki recorded sales ${amountText(salesTotal)} hai, ${todaySales.length} entries se.`);
         }
-        return say(`Today’s sales are ${money(salesTotal)} and outstanding udhaar is ${money(totalOwed)}. You can ask about sales, udhaar, or reminders.`, `आज की बिक्री ${money(salesTotal)} और कुल बकाया उधार ${money(totalOwed)} है। आप बिक्री, उधार या रिमाइंडर पूछ सकते हैं।`, `आजची विक्री ${money(salesTotal)} आणि बाकी उधारी ${money(totalOwed)} आहे. तुम्ही विक्री, उधारी किंवा आठवणींबद्दल विचारू शकता.`);
+        return say(`Today’s sales are ${amountText(salesTotal)} and outstanding udhaar is ${amountText(totalOwed)}. You can ask about sales, udhaar, or reminders.`, `आज की बिक्री ${amountText(salesTotal)} और कुल बकाया उधार ${amountText(totalOwed)} है। आप बिक्री, उधार या रिमाइंडर पूछ सकते हैं।`, `आजची विक्री ${amountText(salesTotal)} आणि बाकी उधारी ${amountText(totalOwed)} आहे. तुम्ही विक्री, उधारी किंवा आठवणींबद्दल विचारू शकता.`, `Aaj ki sales ${amountText(salesTotal)} hain aur outstanding udhaar ${amountText(totalOwed)} hai. Aap sales, udhaar, ya reminders ke baare mein pooch sakte hain.`);
       }
       function askQuestion(question) {
         const q = question.trim(); if (!q) return;
@@ -850,6 +937,82 @@
         $('answerText').textContent = lastAnswer;
         $('answerCard').hidden = false;
         if (voiceRepliesEnabled) speakText(lastAnswer);
+      }
+      function normalizeVoiceLocale(locale) { return String(locale || '').replace(/_/g, '-').toLocaleLowerCase(); }
+      function resolveSpeechVoice(language) {
+        const synthesis = window.speechSynthesis;
+        const voices = synthesis && typeof synthesis.getVoices === 'function' ? synthesis.getVoices() : [];
+        const wanted = normalizeVoiceLocale(language);
+        const exact = voices.find((voice) => normalizeVoiceLocale(voice.lang) === wanted);
+        const sameLanguage = voices.find((voice) => normalizeVoiceLocale(voice.lang).split('-')[0] === wanted.split('-')[0]);
+        const match = exact || sameLanguage;
+        if (match) return { voice: match, language: match.lang, fallback: false };
+        if (wanted.startsWith('mr-')) {
+          const hindi = voices.find((voice) => normalizeVoiceLocale(voice.lang).startsWith('hi-'));
+          if (hindi) return { voice: hindi, language: hindi.lang, fallback: true };
+        }
+        if (wanted.startsWith('hi-latn-')) {
+          const english = voices.find((voice) => normalizeVoiceLocale(voice.lang).startsWith('en-'));
+          if (english) return { voice: english, language: english.lang, fallback: true };
+        }
+        return { voice: null, language, fallback: false };
+      }
+      function updateSpeechVoiceStatus() {
+        const status = $('speechVoiceStatus');
+        if (!status) return;
+        const language = $('voiceLanguage').value;
+        const needsNotice = ['mr-IN', 'hi-Latn-IN'].includes(language);
+        if (!('speechSynthesis' in window)) {
+          status.textContent = 'Spoken replies are not available in this browser. Hinglish and Marathi answers remain visible as text.';
+          status.hidden = !needsNotice;
+          return;
+        }
+        const synthesis = window.speechSynthesis;
+        const voices = typeof synthesis.getVoices === 'function' ? synthesis.getVoices() : [];
+        if (language === 'hi-Latn-IN') {
+          clearTimeout(speechVoiceStatusTimer); speechVoiceStatusTimer = null;
+          const selected = resolveSpeechVoice(language);
+          if (selected.fallback) {
+            status.textContent = 'No Hindi voice found. Hinglish speech uses an available English voice; text stays visible.';
+            status.hidden = false;
+          } else if (!selected.voice) {
+            status.textContent = 'No Hindi or English voice found. Hinglish answers remain visible as text.';
+            status.hidden = false;
+          } else {
+            status.textContent = '';
+            status.hidden = true;
+          }
+          return;
+        }
+        if (language !== 'mr-IN') {
+          clearTimeout(speechVoiceStatusTimer); speechVoiceStatusTimer = null;
+          status.hidden = true; status.textContent = ''; return;
+        }
+        if (!voices.length) {
+          status.textContent = 'Checking for a Marathi speech voice…';
+          status.hidden = false;
+          clearTimeout(speechVoiceStatusTimer);
+          speechVoiceStatusTimer = setTimeout(() => {
+            if ($('voiceLanguage').value !== 'mr-IN') return;
+            const available = typeof synthesis.getVoices === 'function' ? synthesis.getVoices() : [];
+            if (available.length) { updateSpeechVoiceStatus(); return; }
+            status.textContent = 'No Marathi or Hindi speech voice was found. Marathi answers stay visible; add a system voice or use another browser.';
+            status.hidden = false;
+          }, 1800);
+          return;
+        }
+        clearTimeout(speechVoiceStatusTimer); speechVoiceStatusTimer = null;
+        const selected = resolveSpeechVoice(language);
+        if (selected.fallback) {
+          status.textContent = 'No Marathi system voice found. Marathi text will be spoken with the available Hindi voice.';
+          status.hidden = false;
+        } else if (!selected.voice) {
+          status.textContent = 'No Marathi system voice found. Marathi answers stay visible; install a Marathi voice or use Hindi.';
+          status.hidden = false;
+        } else {
+          status.textContent = '';
+          status.hidden = true;
+        }
       }
       function updateVoiceReplyToggle() {
         const button = $('voiceReplyToggle');
@@ -861,14 +1024,31 @@
         if (!text) return false;
         if (!force && !voiceRepliesEnabled) return false;
         if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-          showToast('Spoken replies are unavailable in this browser.'); return false;
+          showToast('Spoken replies are unavailable in this browser; the answer is still shown as text.');
+          updateSpeechVoiceStatus();
+          return false;
         }
-        window.speechSynthesis.cancel();
-        const utterance = new SpeechSynthesisUtterance(text);
-        utterance.lang = $('voiceLanguage').value;
-        utterance.rate = 0.96;
-        window.speechSynthesis.speak(utterance);
-        return true;
+        const synthesis = window.speechSynthesis;
+        const language = $('voiceLanguage').value;
+        const selected = resolveSpeechVoice(language);
+        try {
+          synthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = selected.voice ? selected.language : language;
+          if (selected.voice) utterance.voice = selected.voice;
+          utterance.rate = 0.96;
+          utterance.onerror = () => {
+            showToast(language === 'mr-IN' ? 'Marathi audio is unavailable on this device; the answer remains visible as text.' : 'Spoken reply failed; the answer remains visible as text.');
+            updateSpeechVoiceStatus();
+          };
+          synthesis.speak(utterance);
+          if (language === 'mr-IN') setTimeout(updateSpeechVoiceStatus, 700);
+          return true;
+        } catch (error) {
+          showToast('Spoken reply failed; the answer remains visible as text.');
+          updateSpeechVoiceStatus();
+          return false;
+        }
       }
       function startVoiceCapture(target) {
         if (recording && recognition) { recognition.stop(); return; }
@@ -886,7 +1066,8 @@
         let hadRecognitionError = false;
         try {
           recognition = new SpeechRecognition();
-          recognition.lang = $('voiceLanguage').value;
+          const selectedLanguage = $('voiceLanguage').value;
+          recognition.lang = selectedLanguage === 'hi-Latn-IN' ? 'hi-IN' : selectedLanguage;
           recognition.continuous = false;
           recognition.interimResults = true;
           recognition.maxAlternatives = 1;
@@ -939,7 +1120,7 @@
               if (capturedTranscript) {
                 SpeechStatus.textContent = 'Phrase captured. I’ll read it back; review before saving.';
                 const language = $('voiceLanguage').value;
-                const acknowledgement = language === 'hi-IN' ? `मैंने सुना: ${capturedTranscript}। अब विवरण जांचें। अभी कुछ सेव नहीं हुआ है।` : language === 'mr-IN' ? `मी ऐकलं: ${capturedTranscript}. कृपया तपासा. अजून काहीही सेव्ह झालेलं नाही.` : `I heard: ${capturedTranscript}. Tap Review entry to check it. Nothing has been saved.`;
+                const acknowledgement = language === 'hi-IN' ? `मैंने सुना: ${capturedTranscript}। अब विवरण जांचें। अभी कुछ सेव नहीं हुआ है।` : language === 'hi-Latn-IN' ? `Maine suna: ${capturedTranscript}. Details check kar lein. Abhi kuch save nahi hua hai.` : language === 'mr-IN' ? `मी ऐकलं: ${capturedTranscript}. कृपया तपासा. अजून काहीही सेव्ह झालेलं नाही.` : `I heard: ${capturedTranscript}. Tap Review entry to check it. Nothing has been saved.`;
                 if (voiceRepliesEnabled) speakText(acknowledgement);
               } else {
                 SpeechStatus.textContent = 'I’ll read back what I heard; you confirm before saving.';
@@ -964,6 +1145,12 @@
       $('draftType').addEventListener('change', updateDraftFields);
       $('micButton').addEventListener('click', startVoiceEntry);
       $('askMicButton').addEventListener('click', startVoiceQuestion);
+      $('voiceLanguage').addEventListener('change', () => { updateLanguageDemoSamples(); updateSpeechVoiceStatus(); });
+      if ('speechSynthesis' in window && typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', updateSpeechVoiceStatus);
+      } else if ('speechSynthesis' in window) {
+        window.speechSynthesis.onvoiceschanged = updateSpeechVoiceStatus;
+      }
       $('voiceReplyToggle').addEventListener('click', () => {
         voiceRepliesEnabled = !voiceRepliesEnabled;
         try { localStorage.setItem('bolkhata-voice-replies', voiceRepliesEnabled ? 'on' : 'off'); } catch (error) { /* Preference is optional. */ }
@@ -990,7 +1177,7 @@
         entries = demoEntries(); persist(); renderAll(); $('answerCard').hidden = true; $('entryInput').value = '';
         showToast('Fictional sample ledger restored.');
       });
-      updateVoiceReplyToggle(); setTodayLabel(); renderAll();
+      updateVoiceReplyToggle(); updateLanguageDemoSamples(); updateSpeechVoiceStatus(); setTodayLabel(); renderAll();
     })();
   </script>
 </body>

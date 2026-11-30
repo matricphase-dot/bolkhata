@@ -26,22 +26,23 @@ No `.env` file, API key, database, or paid service is needed to start the main s
 
 ## Try the voice-first flow
 
-1. Open the HTTPS link in Chrome on the demo device, allow microphone access, and choose English, Hindi, or Marathi under **Voice**. Web speech support varies by browser; test the exact browser before recording.
-2. Click the large microphone and say: **“Rafiq ko paanch sau rupaye udhaar, Friday ko yaad dilana.”** The app reads back the captured words.
-3. Click **Review entry**. The app speaks the parsed type, customer, amount, and reminder; edit any field that needs correction. Nothing has been saved yet.
-4. Click **Confirm & save**. BolKhata records it locally and speaks a confirmation.
-5. In **Ask your khata**, click the small microphone and ask **“Who still owes me money?”** BolKhata answers from the saved ledger and reads the answer aloud. You can also type a question.
+1. Open the HTTPS link in Chrome on the demo device, allow microphone access, and choose **English**, **Hindi**, **Hinglish** (Roman-script Hindi), or **Marathi** under **Voice**. Sample phrases and question prompts switch with the selected mode; the main screen controls remain in English. Web speech support varies by browser, so test the exact device before recording.
+2. Try an English phrase: **“Rafiq owes ₹250, remind me Friday.”** For Hinglish, try **“Rahul ko paanch sau rupaye udhaar diya, Friday ko yaad dilana.”** The Hindi example is **“राहुल को पाँच सौ रुपये उधार, शुक्रवार को याद दिलाना,”** and Marathi is **“राहुलला पाचशे रुपये उधारी दिली, शुक्रवारी आठवण करून द्या.”** The typed path is available if speech recognition is unsupported.
+3. Click **Review entry**. BolKhata attempts a spoken read-back of the type, customer, amount, and reminder; edit any field that needs correction. Nothing has been saved yet. If speech is unavailable, the draft remains editable and visible.
+4. Click **Confirm & save**. BolKhata records the entry locally and attempts a spoken confirmation when a suitable browser voice is available.
+5. Switch **Voice** to Marathi, then in **Ask your khata** ask **“कोणाची उधारी बाकी आहे?”** BolKhata answers in Marathi from the saved ledger. Use the small microphone where supported, or type the question; answers stay visible either way.
 6. Use **Voice replies on/off** to control spoken responses. If speech recognition is unavailable, use the typed fallback.
 
 The initial shop and entries are fictional. Use a fictional customer for demos; do not enter sensitive or real financial information.
 
 ## Voice, storage, and limitations
 
-- Voice capture uses the browser's Web Speech recognition implementation when available. Spoken read-backs and answers use the browser's built-in speech synthesis; no AI or speech API key is required. Microphone permission, internet access, available browser voices, language, and accent performance can vary.
+- Voice capture uses the browser's Web Speech recognition implementation when available. Spoken read-backs use browser speech synthesis; no AI or speech API key is required. Hinglish capture requests the browser's Hindi (`hi-IN`) recognition engine, which may return either Roman or Devanagari text depending on the device; the typed Roman-script fallback is available.
+- Hinglish read-backs use an installed Hindi voice where available, then try an English voice; the status message explains a fallback and the answer remains visible if speech is unavailable. For Marathi, the app selects an installed Marathi (`mr-IN`) voice when present, otherwise clearly reports and tries an available Hindi voice. These voice fallbacks are browser/device-dependent and still need a real-device check.
 - The app has typed fallbacks for entries and questions. Chrome is the recommended recording browser because some Edge configurations can start recognition but return no transcript. Test both capture and spoken replies on the exact demo device before recording.
 - Transaction parsing is a small, transparent client-side prototype parser; it is not an accounting engine or an AI model. The confirmation step is mandatory before saving.
 - Confirmed ledger entries are stored in this browser's `localStorage`. They are not synced or backed up; clearing browser data removes them. Browser speech transcription may be handled by the browser's speech service, so use fictional demo data.
-- There are no external images, fonts, API keys, or backend services.
+- The interface uses no external images, font CDNs, API keys, or backend services. A small Noto Sans Devanagari font is bundled locally for Hindi/Marathi text (SIL Open Font License; notice in `assets/fonts/OFL.txt`).
 
 ## Optional Vercel live link
 
@@ -51,13 +52,14 @@ After deployment, open the direct HTTPS URL in Chrome, allow microphone access, 
 
 ## Tests
 
-Run the parser smoke tests with Node.js:
+Run the parser and simulated UI smoke tests with Node.js:
 
 ```bash
-node tests/parser-smoke.js
+npm ci
+npm test
 ```
 
-These check the actual parser functions embedded in `index.html` for the core sample phrases. The GitHub Actions workflow in `.github/workflows/docker-smoke.yml` also builds the container and verifies that port 3000 serves the app on each push/PR; it does not replace a real-browser microphone test.
+The parser suite exercises English, Hindi, Hinglish, and Marathi phrases. The UI suite simulates browser speech APIs and checks all four modes, Hinglish entry/read-back and khata questions, Marathi capture/review/edit/explicit save and Q&A, voice fallback, and the mute control. These are automated simulations, not a real microphone, network speech-service, or speaker test. GitHub Actions also builds the container and checks port 3000 after each push/PR.
 
 ## Demo acceptance checklist
 

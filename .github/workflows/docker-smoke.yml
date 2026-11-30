@@ -14,6 +14,18 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install test dependencies
+        run: npm ci
+
+      - name: Run parser and UI smoke tests
+        run: npm test
+
       - name: Build the container
         run: docker compose build
 
@@ -29,6 +41,11 @@ jobs:
             sleep 1
           done
           grep -q '<title>BolKhata' /tmp/bolkhata.html
+
+      - name: Verify the bundled Devanagari font is served
+        run: |
+          curl --fail --silent http://localhost:3000/assets/fonts/noto-sans-devanagari-400.woff2 -o /tmp/bolkhata-marathi-font.woff2
+          test -s /tmp/bolkhata-marathi-font.woff2
 
       - name: Stop containers
         if: always()

@@ -1,0 +1,35 @@
+name: Docker smoke test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  container-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build the container
+        run: docker compose build
+
+      - name: Start BolKhata
+        run: docker compose up -d
+
+      - name: Verify the main page is served
+        run: |
+          for attempt in {1..30}; do
+            if curl --fail --silent http://localhost:3000/ -o /tmp/bolkhata.html; then
+              break
+            fi
+            sleep 1
+          done
+          grep -q '<title>BolKhata' /tmp/bolkhata.html
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down

@@ -1,0 +1,12 @@
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local/developer artifacts
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+node_modules/
+coverage/

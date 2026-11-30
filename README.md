@@ -27,6 +27,8 @@ No `.env` file, API key, database, or paid service is needed to start the main s
 ## Try the voice-first flow
 
 1. Open the HTTPS link in Chrome on the demo device, allow microphone access, and choose **English**, **Hindi**, **Hinglish** (Roman-script Hindi), or **Marathi** under **Voice**. Sample phrases and question prompts switch with the selected mode; the main screen controls remain in English. Web speech support varies by browser, so test the exact device before recording.
+
+The header date and daily summary follow the device’s local calendar. They refresh on returning to the tab and at least once per minute, so the displayed day rolls over without a manual reload.
 2. Try an English phrase: **“Rafiq owes ₹250, remind me Friday.”** For Hinglish, try **“Rahul ko paanch sau rupaye udhaar diya, Friday ko yaad dilana.”** The Hindi example is **“राहुल को पाँच सौ रुपये उधार, शुक्रवार को याद दिलाना,”** and Marathi is **“राहुलला पाचशे रुपये उधारी दिली, शुक्रवारी आठवण करून द्या.”** The typed path is available if speech recognition is unsupported.
 3. Click **Review entry**. BolKhata attempts a spoken read-back of the type, customer, amount, and reminder; edit any field that needs correction. Nothing has been saved yet. If speech is unavailable, the draft remains editable and visible.
 4. Click **Confirm & save**. BolKhata records the entry locally and attempts a spoken confirmation when a suitable browser voice is available.

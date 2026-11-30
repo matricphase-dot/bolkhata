@@ -48,14 +48,15 @@
       display: flex; align-items: center; justify-content: space-between; gap: 20px;
       padding: 22px 0 18px; border-bottom: 1px solid rgba(219, 227, 217, .78);
     }
-    .brand { display: flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; min-width: 190px; }
+    .brand { display: flex; align-items: center; gap: 11px; color: inherit; text-decoration: none; min-width: 190px; flex: 0 1 auto; }
     .brand-mark {
-      width: 43px; height: 43px; display: grid; place-items: center; border-radius: 15px;
+      width: 43px; height: 43px; display: grid; place-items: center; border-radius: 15px; flex: 0 0 auto;
       color: #f6fff1; background: var(--green); box-shadow: 0 7px 18px rgba(23, 91, 67, .16);
     }
-    .brand-name { font-size: 20px; line-height: 1; letter-spacing: -.8px; font-weight: 800; }
+    .brand-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+    .brand-name { display: block; font-size: 20px; line-height: 1; letter-spacing: -.8px; font-weight: 800; white-space: nowrap; }
     .brand-name span { color: var(--green-2); }
-    .brand-tag { margin-top: 5px; color: #849087; font-size: 9px; font-weight: 800; letter-spacing: 1.55px; }
+    .brand-tag { display: block; margin: 0; color: #849087; font-size: 8px; font-weight: 800; letter-spacing: 1px; line-height: 1.1; white-space: nowrap; }
     .top-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
     .local-badge { display: flex; align-items: center; gap: 7px; color: #64736a; font-size: 11px; white-space: nowrap; }
     .local-dot { width: 7px; height: 7px; border-radius: 50%; background: #67a474; box-shadow: 0 0 0 3px #e5f2e2; }
@@ -260,8 +261,12 @@
     }
     @media (max-width: 740px) {
       .shell { width: min(100% - 28px, 560px); }
-      .topbar { align-items: flex-start; padding-top: 16px; }
-      .top-actions { flex-wrap: wrap; gap: 7px; }
+      .topbar { align-items: flex-start; padding-top: 16px; gap: 12px; }
+      .brand { min-width: 0; gap: 8px; }
+      .brand-mark { width: 38px; height: 38px; border-radius: 13px; }
+      .brand-name { font-size: 18px; }
+      .brand-tag { font-size: 7px; letter-spacing: .75px; }
+      .top-actions { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; gap: 7px; }
       .local-badge { display: none; }
       .reset-button { padding: 8px 9px; }
       .welcome { align-items: flex-start; flex-direction: column; padding: 24px 0 18px; }
@@ -284,10 +289,10 @@
       footer { flex-direction: column; }
     }
     @media (max-width: 420px) {
-      .brand { min-width: 130px; gap: 8px; }
-      .brand-mark { width: 38px; height: 38px; border-radius: 13px; }
-      .brand-name { font-size: 18px; }
-      .brand-tag { font-size: 8px; letter-spacing: 1px; }
+      .brand { min-width: 0; gap: 7px; }
+      .brand-mark { width: 36px; height: 36px; border-radius: 12px; }
+      .brand-name { font-size: 17px; }
+      .brand-tag { font-size: 6.5px; letter-spacing: .5px; }
       .language-box { gap: 4px; padding: 6px 7px; font-size: 8px; }
       .language-box select { max-width: 84px; font-size: 10px; }
       .top-actions { gap: 5px; }
@@ -316,7 +321,7 @@
             <path d="M4.5 11.5v.3a7.5 7.5 0 0 0 15 0v-.3M12 19.4v2.3m-3 0h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </span>
-        <span><span class="brand-name">bol<span>khata</span></span><span class="brand-tag">YOUR DAILY HISAAB, SPOKEN</span></span>
+        <span class="brand-copy"><span class="brand-name">bol<span>khata</span></span><span class="brand-tag">YOUR DAILY HISAAB, SPOKEN</span></span>
       </a>
       <div class="top-actions">
         <div class="local-badge"><span class="local-dot"></span> Demo saved on this device</div>
@@ -473,6 +478,9 @@
     (() => {
       const STORAGE_KEY = 'bolkhata-demo-v1';
       const $ = (id) => document.getElementById(id);
+      const todayLabelFormatter = new Intl.DateTimeFormat('en-IN', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+      });
       const today = () => new Date();
       const dateOnly = (date) => {
         const d = new Date(date);
@@ -530,6 +538,7 @@
       let toastTimer = null;
       let speechVoiceStatusTimer = null;
       let lastAnswer = '';
+      let lastDisplayedDate = '';
       let voiceRepliesEnabled = true;
       try { voiceRepliesEnabled = localStorage.getItem('bolkhata-voice-replies') !== 'off'; } catch (error) { /* Voice replies can still work without storage. */ }
 
@@ -637,7 +646,11 @@
         renderMetrics(); renderEntries(); renderDues();
       }
       function setTodayLabel() {
-        $('todayLabel').textContent = new Intl.DateTimeFormat('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(today()).toUpperCase();
+        const now = today();
+        const currentDate = dateOnly(now);
+        $('todayLabel').textContent = todayLabelFormatter.format(now).toUpperCase();
+        if (lastDisplayedDate && currentDate !== lastDisplayedDate) renderAll();
+        lastDisplayedDate = currentDate;
       }
       function normalizeDigits(text) {
         const map = { '०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9' };
@@ -1178,6 +1191,9 @@
         showToast('Fictional sample ledger restored.');
       });
       updateVoiceReplyToggle(); updateLanguageDemoSamples(); updateSpeechVoiceStatus(); setTodayLabel(); renderAll();
+      window.setInterval(setTodayLabel, 60_000);
+      window.addEventListener('focus', setTodayLabel);
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) setTodayLabel(); });
     })();
   </script>
 </body>

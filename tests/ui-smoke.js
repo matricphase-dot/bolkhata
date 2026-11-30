@@ -25,6 +25,16 @@ const dom = new JSDOM(html, {
   runScripts: 'dangerously',
   pretendToBeVisual: true,
   beforeParse(window) {
+    const NativeDate = window.Date;
+    let clock = new NativeDate('2026-11-30T23:59:00');
+    class FakeDate extends NativeDate {
+      constructor(...args) { super(...(args.length ? args : [clock.getTime()])); }
+      static now() { return clock.getTime(); }
+      static parse(...args) { return NativeDate.parse(...args); }
+      static UTC(...args) { return NativeDate.UTC(...args); }
+    }
+    window.Date = FakeDate;
+    window.__setClock = (value) => { clock = new NativeDate(value); };
     window.HTMLElement.prototype.scrollIntoView = function scrollIntoView() {};
     window.confirm = () => true;
     window.SpeechSynthesisUtterance = class SpeechSynthesisUtterance {
@@ -52,6 +62,21 @@ const storageKey = 'bolkhata-demo-v1';
 
 try {
   assert.ok($('activityList').children.length > 0, 'fictional ledger renders at startup');
+  const expectedTodayLabel = () => new window.Intl.DateTimeFormat('en-IN', {
+    weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+  }).format(new window.Date()).toUpperCase();
+  const labelBeforeMidnight = $('todayLabel').textContent;
+  assert.equal(labelBeforeMidnight, expectedTodayLabel(), 'today label uses the current device date on load');
+  assert.equal(window.getComputedStyle(window.document.querySelector('.brand-copy')).flexDirection, 'column', 'brand title and tagline stack vertically');
+  assert.equal(window.getComputedStyle(window.document.querySelector('.brand-name')).display, 'block');
+  assert.equal(window.getComputedStyle(window.document.querySelector('.brand-tag')).display, 'block');
+
+  window.__setClock('2026-12-01T00:00:05');
+  window.dispatchEvent(new window.Event('focus'));
+  assert.notEqual($('todayLabel').textContent, labelBeforeMidnight, 'date refreshes when returning to the tab after midnight');
+  assert.equal($('todayLabel').textContent, expectedTodayLabel());
+  assert.equal($('salesMetric').textContent, '₹0', 'daily summary recalculates after the date rolls over');
+
   const beforeDraft = window.localStorage.getItem(storageKey);
   assert.equal($('voiceLanguage').querySelectorAll('option').length, 4, 'English, Hindi, Hinglish, and Marathi modes are available');
   $('voiceLanguage').value = 'en-IN';
@@ -148,6 +173,7 @@ try {
   assert.equal($('draftPanel').hidden, true, 'an amount-free phrase cannot be reviewed as a transaction');
   assert.equal(window.localStorage.getItem(storageKey), beforeInvalid, 'invalid phrase is not saved');
 
+  console.log('PASS: date rollover refreshes the label and daily summary; brand title/tagline stack cleanly');
   console.log('PASS: four language modes, English sample, and Hinglish capture/review/read-back/Q&A');
   console.log('PASS: Marathi sample and language-specific prompts');
   console.log('PASS: simulated microphone capture -> read-back -> editable review -> explicit save');

@@ -118,7 +118,7 @@ def build_slides():
     c.text(64, 260, "THEME", size=9, color=COLORS["mint"], bold=True)
     c.text(64, 240, "Livelihoods and small business", size=14, color=COLORS["white"], bold=True)
     c.text(64, 188, "ONE CORE FLOW", size=9, color=COLORS["mint"], bold=True)
-    c.text(64, 164, "SPEAK  ->  REVIEW  ->  CONFIRM  ->  RECALL", size=15, color=COLORS["white"], bold=True)
+    c.text(64, 164, "SPEAK  ->  READ BACK  ->  CONFIRM  ->  RECALL", size=15, color=COLORS["white"], bold=True)
     c.paragraph(64, 109, "A prototype concept. User interviews and pilot outcomes are not yet claimed.", width=68, size=10, color=(0.80, 0.89, 0.82), leading=14)
     c.footer(1, dark=True)
     slides.append(c)
@@ -142,10 +142,10 @@ def build_slides():
     # Slide 3 - Core flow.
     c = new_light_slide("02  /  The product", "One useful voice flow, end to end", "The seller stays in control: the app proposes a ledger entry; the seller confirms it.")
     cards = [
-        (58, "1. Speak", "Say: 'Rafiq ko 500 rupaye udhaar, Friday ko yaad dilana.' Use the mic or the typed fallback."),
-        (274, "2. Review", "Show entry type, customer, amount and reminder date in an editable confirmation. Ask if a key field is missing."),
-        (490, "3. Confirm", "Only after confirmation, save the entry in this browser and update the outstanding balance and reminder list."),
-        (706, "4. Recall", "Ask 'Who still owes me money?' and hear or read a short answer from saved demo entries."),
+        (58, "1. Speak", "Say: 'Rafiq ko 500 rupaye udhaar, Friday ko yaad dilana.' BolKhata reads the phrase back."),
+        (274, "2. Review", "Hear and edit the type, customer, amount and reminder date. Nothing is saved until the seller confirms."),
+        (490, "3. Confirm", "Save only after confirmation. BolKhata speaks a receipt, then updates the local balance and reminders."),
+        (706, "4. Recall", "Ask by voice or text: 'Who still owes me money?' Hear or read a short ledger answer."),
     ]
     for x, title, body in cards:
         card(c, x, 181, 196, 242, title, tint=COLORS["white"], accent=COLORS["green2"])
@@ -164,10 +164,10 @@ def build_slides():
     c.text(58, 435, "A prototype architecture designed to start simply.", size=11, color=(0.77, 0.85, 0.79))
     c.rect(58, 130, 500, 275, (0.15, 0.25, 0.20))
     c.label(80, 374, "What it depends on", COLORS["mint"])
-    c.paragraph(80, 344, "Client: plain HTML, CSS, and JavaScript, served by Nginx in Docker.\n\nVoice: browser Web Speech recognition when supported; mic permission and network availability may be required.\n\nData: browser localStorage for the prototype. No account, database, paid model, or secret key is needed to open the app.", width=58, size=11, color=COLORS["white"], leading=16)
+    c.paragraph(80, 344, "Client: plain HTML, CSS, and JavaScript, served by Nginx in Docker.\n\nVoice: browser speech recognition and built-in speech synthesis when available; mic permission, language support, and network access can vary.\n\nData: browser localStorage for the prototype. No account, database, paid model, or secret key is needed to open the app.", width=58, size=11, color=COLORS["white"], leading=16)
     c.rect(588, 130, 314, 275, (0.15, 0.25, 0.20))
     c.label(610, 374, "If something fails", COLORS["mint"])
-    c.paragraph(610, 344, "Speech service unavailable? Use the typed fallback.\n\nBrowser data cleared? Demo entries are lost; there is no sync or backup.\n\nMisheard money detail? Read it back, require confirmation, and allow correction.\n\nPrivacy: browser speech may use the browser's network service. Use fictional demo data only.", width=34, size=11, color=COLORS["white"], leading=16)
+    c.paragraph(610, 344, "- Speech fails? Type an entry or question; answers stay visible.\n- Data cleared? Demo entries are lost; there is no sync or backup.\n- Misheard? Read back, edit, then confirm.\n- Transcription may use a browser service; use fictional data only.", width=34, size=11, color=COLORS["white"], leading=16)
     c.text(58, 86, "Scope boundary: not production bookkeeping, payment collection, or financial advice.", size=10, color=(0.77, 0.85, 0.79))
     c.footer(4, dark=True)
     slides.append(c)

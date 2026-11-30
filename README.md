@@ -4,7 +4,7 @@
 
 ## Round 2 scope
 
-One end-to-end flow: speak a customer-credit entry, review and correct the parsed details, confirm it, then see the outstanding balance and ask who still owes money. This is a prototype, not a full accounting product.
+One end-to-end flow: speak a customer-credit entry, hear the captured phrase, review and correct parsed details, confirm it, then ask who still owes money by voice or text and hear the answer. Spoken responses can be toggled on or off. This is a prototype, not a full accounting product.
 
 ## Run with Docker Compose
 
@@ -24,21 +24,21 @@ docker compose down
 
 No `.env` file, API key, database, or paid service is needed to start the main screen. There are no application environment variables in this prototype. The included `.env.example` is only a note; no values are read.
 
-## Try the core flow
+## Try the voice-first flow
 
-1. Use a recent version of Chrome or Edge, allow microphone access, and choose English, Hindi, or Marathi under **Voice**.
-2. Click the microphone and say: **“Rafiq ko 500 rupaye udhaar, Friday ko yaad dilana.”**
-3. If the browser cannot capture speech, enter the same phrase in the text box.
-4. Review the proposed type, customer, amount, and due date. Correct anything the recognizer misunderstood.
-5. Confirm and save. Check that the outstanding balance and reminder update.
-6. Ask **“Who still owes me money?”** and verify the answer.
+1. Open the HTTPS link in Chrome on the demo device, allow microphone access, and choose English, Hindi, or Marathi under **Voice**. Web speech support varies by browser; test the exact browser before recording.
+2. Click the large microphone and say: **“Rafiq ko paanch sau rupaye udhaar, Friday ko yaad dilana.”** The app reads back the captured words.
+3. Click **Review entry**. The app speaks the parsed type, customer, amount, and reminder; edit any field that needs correction. Nothing has been saved yet.
+4. Click **Confirm & save**. BolKhata records it locally and speaks a confirmation.
+5. In **Ask your khata**, click the small microphone and ask **“Who still owes me money?”** BolKhata answers from the saved ledger and reads the answer aloud. You can also type a question.
+6. Use **Voice replies on/off** to control spoken responses. If speech recognition is unavailable, use the typed fallback.
 
 The initial shop and entries are fictional. Use a fictional customer for demos; do not enter sensitive or real financial information.
 
 ## Voice, storage, and limitations
 
-- Voice capture uses the browser's Web Speech recognition implementation when available. It can require microphone permission, internet access, and a browser speech service; browser/language/accent performance varies.
-- The app has a typed fallback. If speech recognition is unavailable, the core ledger can still be demonstrated using the fallback, but the voice interaction should be tested on the exact demo device before recording.
+- Voice capture uses the browser's Web Speech recognition implementation when available. Spoken read-backs and answers use the browser's built-in speech synthesis; no AI or speech API key is required. Microphone permission, internet access, available browser voices, language, and accent performance can vary.
+- The app has typed fallbacks for entries and questions. Chrome is the recommended recording browser because some Edge configurations can start recognition but return no transcript. Test both capture and spoken replies on the exact demo device before recording.
 - Transaction parsing is a small, transparent client-side prototype parser; it is not an accounting engine or an AI model. The confirmation step is mandatory before saving.
 - Confirmed ledger entries are stored in this browser's `localStorage`. They are not synced or backed up; clearing browser data removes them. Browser speech transcription may be handled by the browser's speech service, so use fictional demo data.
 - There are no external images, fonts, API keys, or backend services.
@@ -47,7 +47,7 @@ The initial shop and entries are fictional. Use a fictional customer for demos; 
 
 This is also a static site, so Vercel can serve the same `index.html` over HTTPS without Docker or environment variables. Import the public GitHub repository, set **Framework Preset** to **Other**, leave the **Build Command** blank, and use the repository root as the output directory. No API keys are needed. The Vercel URL is separate from the Docker test: still verify `docker compose up --build` independently for the submission.
 
-After deployment, open the direct HTTPS URL in Chrome or Edge, allow microphone access, and test the core voice flow. Speech recognition support depends on the browser and its speech service; use the typed fallback if unsupported, but record the demo on a device where the voice interaction works.
+After deployment, open the direct HTTPS URL in Chrome, allow microphone access, and test both the mic and browser spoken replies. Speech recognition support depends on the browser and its speech service; use the typed fallback if unsupported, but record the demo on a device where the voice interaction works.
 
 ## Tests
 
@@ -70,7 +70,7 @@ These check the actual parser functions embedded in `index.html` for the core sa
 
 ## Repository contents
 
-- `index.html` — responsive interface, client-side parsing, voice capture, local ledger, and demo queries.
+- `index.html` — responsive interface, voice capture/read-back, spoken or typed khata questions, client-side parsing, and local ledger.
 - `Dockerfile` and `docker-compose.yml` — one-command local run.
 - `pitch-deck.pdf` — text-first pitch deck draft.
 - `demo-script.md` — 3-minute recording plan.

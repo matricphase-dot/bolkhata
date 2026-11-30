@@ -68,6 +68,12 @@
       color: #6f7c73; font-size: 11px; font-weight: 700; transition: .2s ease;
     }
     .reset-button:hover { border-color: #cbd8cb; color: var(--green); background: white; }
+    .voice-reply-toggle {
+      border: 1px solid #dce8d9; padding: 9px 11px; border-radius: 12px; background: #f5f9f2;
+      color: var(--green); font-size: 11px; font-weight: 750; white-space: nowrap; transition: .2s ease;
+    }
+    .voice-reply-toggle:hover { border-color: #bfd3bb; background: white; }
+    .voice-reply-toggle[aria-pressed="false"] { border-color: var(--line); color: #78857c; background: rgba(255,255,255,.68); }
 
     .welcome { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding: 32px 0 23px; }
     .date-label, .eyebrow { color: #89958c; font-size: 10px; font-weight: 800; letter-spacing: 1.55px; text-transform: uppercase; }
@@ -206,6 +212,13 @@
     .ask-input::placeholder { color: #a0aaa2; }
     .ask-submit { flex: 0 0 39px; width: 39px; height: 39px; display: grid; place-items: center; border: 0; border-radius: 10px; color: white; background: var(--green); }
     .ask-submit:hover { background: #24714f; }
+    .ask-mic {
+      flex: 0 0 39px; width: 39px; height: 39px; display: grid; place-items: center;
+      border: 1px solid #e5ebe3; border-radius: 10px; color: var(--green); background: white; transition: .18s ease;
+    }
+    .ask-mic:hover { border-color: #c9dcc6; background: #f6faf3; }
+    .ask-mic.recording { border-color: #df705b; color: white; background: #df705b; animation: pulse 1.3s infinite; }
+    .ask-voice-status { min-height: 13px; margin-top: 6px; color: #8b978e; font-size: 9px; }
     .answer-card { margin-top: 12px; padding: 12px; border: 1px solid #e4eddf; border-radius: 12px; background: #f5f9f1; }
     .answer-card[hidden] { display: none; }
     .answer-top { display: flex; align-items: center; justify-content: space-between; gap: 9px; margin-bottom: 7px; color: #7e8c7d; font-size: 9px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
@@ -310,6 +323,7 @@
             <option value="mr-IN">मराठी</option>
           </select>
         </label>
+        <button class="voice-reply-toggle" id="voiceReplyToggle" type="button" aria-pressed="true" title="Turn spoken responses on or off">🔊 Voice replies on</button>
         <button class="reset-button" id="resetButton" type="button" title="Restore fictional sample data">Reset demo</button>
       </div>
     </header>
@@ -347,7 +361,7 @@
         <div class="left-column">
           <section class="voice-card card" aria-labelledby="voiceTitle">
             <div class="voice-head">
-              <div><div class="eyebrow">01 / MAKE AN ENTRY</div><h2 id="voiceTitle">Say it naturally.</h2><p>Speak a sale, an udhaar, or a payment. Check the details before they’re saved.</p></div>
+              <div><div class="eyebrow">01 / MAKE AN ENTRY</div><h2 id="voiceTitle">Say it naturally.</h2><p>Speak a sale, udhaar, or payment. BolKhata reads back the draft; nothing saves until you confirm.</p></div>
               <span class="voice-language-tag">HINDI · MARATHI · ENGLISH</span>
             </div>
             <div class="mic-area">
@@ -357,7 +371,7 @@
                   <path d="M5.5 11v.5a6.5 6.5 0 0 0 13 0V11M12 18v3m-3 0h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
                 </svg>
               </button>
-              <div class="mic-copy"><strong id="micLabel">Tap to speak</strong><span id="micStatus">We’ll make a draft for you to review.</span></div>
+              <div class="mic-copy"><strong id="micLabel">Tap to speak</strong><span id="micStatus">I’ll read back what I heard; you confirm before saving.</span></div>
               <div class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             </div>
             <label class="field-label" for="entryInput">OR TYPE WHAT YOU’D SAY</label>
@@ -408,7 +422,7 @@
               </span>
               <h2 id="askTitle">Ask your khata</h2>
             </div>
-            <p>Get a quick answer from the entries you’ve saved.</p>
+            <p>Ask by voice or text; hear a quick answer from your saved ledger.</p>
             <div class="question-list">
               <button class="question-chip" type="button" data-query="Who still owes me money?">Who still owes me money?<span>›</span></button>
               <button class="question-chip" type="button" data-query="How much did I sell today?">How much did I sell today?<span>›</span></button>
@@ -416,10 +430,14 @@
             <form class="ask-form" id="askForm">
               <label class="sr-only" for="questionInput">Ask a question about your khata</label>
               <input class="ask-input" id="questionInput" type="text" placeholder="Ask about your khata…" autocomplete="off">
+              <button class="ask-mic" id="askMicButton" type="button" aria-label="Ask your khata by voice" aria-pressed="false" title="Ask your khata by voice">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3" stroke="currentColor" stroke-width="1.9"/><path d="M5.5 11v.5a6.5 6.5 0 0 0 13 0V11M12 18v3m-3 0h6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+              </button>
               <button class="ask-submit" type="submit" aria-label="Ask khata">
                 <svg width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </form>
+            <div class="ask-voice-status" id="askVoiceStatus" aria-live="polite">Tap the mic to ask aloud; replies can be spoken.</div>
             <div class="answer-card" id="answerCard" hidden>
               <div class="answer-top"><span>KHATA SAYS</span><button class="speak-answer" id="speakAnswerButton" type="button" aria-label="Read answer aloud">◖)) Read aloud</button></div>
               <p class="answer-text" id="answerText"></p>
@@ -436,7 +454,7 @@
 
           <div class="privacy-note">
             <svg width="17" height="17" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="8.5" width="12" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 8.5V6a3.5 3.5 0 1 1 7 0v2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="12.8" r="1" fill="currentColor"/></svg>
-            <div><strong>Private demo ledger</strong><span>Ledger entries stay in this browser’s local storage; this app does not upload them. Voice transcription is handled by your browser’s speech service and may use its network service. Use fictional demo data only.</span></div>
+            <div><strong>Private demo ledger</strong><span>Entries stay in this browser’s local storage and are not uploaded by this app. Transcription uses the browser’s speech service and may use its network; spoken replies use browser voices. Use fictional demo data only.</span></div>
           </div>
         </aside>
       </div>
@@ -498,6 +516,8 @@
       let recording = false;
       let toastTimer = null;
       let lastAnswer = '';
+      let voiceRepliesEnabled = true;
+      try { voiceRepliesEnabled = localStorage.getItem('bolkhata-voice-replies') !== 'off'; } catch (error) { /* Voice replies can still work without storage. */ }
 
       function persist() {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); }
@@ -610,11 +630,13 @@
         return text.replace(/[०-९]/g, (digit) => map[digit] || digit);
       }
       function extractCustomer(source) {
-        const direct = source.match(/^\s*(?:please\s+)?([\p{L}][\p{L}\p{M}'-]*(?:\s+[\p{L}][\p{L}\p{M}'-]*)?)\s+(?:ko|को|ला|ne|ने)(?=\s|[,.;!]|$)/iu);
-        if (direct) return direct[1].replace(/^(please|add|log|record)\s+/i, '').trim();
-        const action = source.match(/^\s*(?:please\s+)?([\p{L}][\p{L}\p{M}'-]*(?:\s+[\p{L}][\p{L}\p{M}'-]*)?)\s+(?:paid|gave|sent|repaid)(?=\s|[,.;!]|$)/iu);
-        if (action) return action[1].trim();
-        const reverse = source.match(/\b(?:to|from|for)\s+([\p{L}][\p{L}\p{M}'-]*(?:\s+[\p{L}][\p{L}\p{M}'-]*)?)(?=\s|[,.;!]|$)/iu);
+        const name = "([\\p{L}][\\p{L}\\p{M}'-]*(?:\\s+[\\p{L}][\\p{L}\\p{M}'-]*)?)";
+        const direct = source.match(new RegExp(`^\\s*(?:please\\s+)?${name}\\s+(?:ko|को|ला|ne|ने|owes?|borrowed|lent|gave|sent|paid|received|repaid)(?=\\s|[,.;!]|$)`, 'iu'));
+        if (direct && !/^(i|we|you|he|she|they|me|us|them|someone|customer)$/i.test(direct[1])) return direct[1].replace(/^(please|add|log|record)\s+/i, '').trim();
+        const actionName = "([\\p{L}][\\p{L}\\p{M}'-]*)";
+        const afterAction = source.match(new RegExp(`\\b(?:give|gave|lend|lent|loaned|credit|credited|paid|repaid|send|sent|owe|owes)\\s+(?:to\\s+)?${actionName}(?=\\s|[,.;!]|$)`, 'iu'));
+        if (afterAction) return afterAction[1].trim();
+        const reverse = source.match(new RegExp(`\\b(?:to|from|for)\\s+${name}(?=\\s|[,.;!]|$)`, 'iu'));
         if (reverse) return reverse[1].trim();
         return '';
       }
@@ -638,14 +660,64 @@
         }
         return '';
       }
+      function parseSpokenAmount(source, type) {
+        const values = new Map(Object.entries({
+          zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9,
+          ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19,
+          twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
+          ek: 1, do: 2, teen: 3, tin: 3, char: 4, chaar: 4, paanch: 5, panch: 5, chhe: 6, chhah: 6, che: 6,
+          saat: 7, aath: 8, nau: 9, das: 10, gyarah: 11, barah: 12, baarah: 12, terah: 13, chaudah: 14,
+          pandrah: 15, pandhra: 15, solah: 16, satrah: 17, atharah: 18, unnis: 19, bees: 20, bis: 20,
+          tees: 30, tis: 30, chalis: 40, chalees: 40, pachaas: 50, pachas: 50, saath: 60, sattar: 70,
+          assi: 80, nabbe: 90,
+          'शून्य': 0, 'एक': 1, 'दो': 2, 'तीन': 3, 'चार': 4, 'पांच': 5, 'पाँच': 5, 'छह': 6, 'छः': 6,
+          'सात': 7, 'आठ': 8, 'नौ': 9, 'दस': 10, 'ग्यारह': 11, 'बारह': 12, 'तेरह': 13, 'चौदह': 14,
+          'पंद्रह': 15, 'पन्द्रह': 15, 'सोलह': 16, 'सत्रह': 17, 'अठारह': 18, 'उन्नीस': 19, 'बीस': 20,
+          'तीस': 30, 'चालीस': 40, 'पचास': 50, 'साठ': 60, 'सत्तर': 70, 'अस्सी': 80, 'नब्बे': 90,
+          'दोन': 2, 'पाच': 5, 'सहा': 6, 'नऊ': 9, 'दहा': 10, 'अकरा': 11, 'बारा': 12, 'तेरा': 13,
+          'चौदा': 14, 'पंधरा': 15, 'सोळा': 16, 'सतरा': 17, 'अठरा': 18, 'एकोणीस': 19, 'वीस': 20,
+          'चाळीस': 40, 'पन्नास': 50, 'ऐंशी': 80, 'नव्वद': 90,
+          'तीनशे': 300, 'चारशे': 400, 'पाचशे': 500, 'सहाशे': 600, 'सातशे': 700, 'आठशे': 800, 'नऊशे': 900
+        }));
+        const hundreds = new Set(['hundred', 'sau', 'so', 'सौ', 'शंभर']);
+        const scales = new Map([['thousand', 1000], ['thousands', 1000], ['hazaar', 1000], ['hazar', 1000], ['हजार', 1000], ['हज़ार', 1000], ['lakh', 100000], ['lakhs', 100000], ['lac', 100000], ['लाख', 100000], ['crore', 10000000], ['करोड़', 10000000], ['कोटी', 10000000]]);
+        const currencyWords = new Set(['rs', 'rupee', 'rupees', 'rupaye', 'rupaya', 'rupiya', 'रुपया', 'रुपये', 'रुपए', 'रुपी', 'रु', '₹']);
+        const tokens = (source.toLocaleLowerCase().match(/[\p{L}\p{M}\p{N}₹]+/gu) || []);
+        const hasTransactionContext = /\b(udhaar|credit|loan|borrow|borrowed|lent|owe|owes|sale|sales|paid|payment|received|bikri|jama)\b|उधार|उधारी|बिक्री|विक्री|जमा/u.test(source.toLocaleLowerCase());
+        const candidates = [];
+        for (let start = 0; start < tokens.length; start++) {
+          if (!values.has(tokens[start]) && !hundreds.has(tokens[start]) && !scales.has(tokens[start])) continue;
+          let current = 0; let total = 0; let consumed = 0; let index = start;
+          while (index < tokens.length) {
+            const token = tokens[index];
+            if (values.has(token)) current += values.get(token);
+            else if (hundreds.has(token)) current = Math.max(1, current) * 100;
+            else if (scales.has(token)) { total += Math.max(1, current) * scales.get(token); current = 0; }
+            else if (consumed > 0 && /^(and|aur|और|आणि)$/u.test(token)) { index++; continue; }
+            else break;
+            consumed++; index++;
+          }
+          const value = total + current;
+          if (value <= 0 || !consumed) continue;
+          const hasCurrency = (start > 0 && currencyWords.has(tokens[start - 1])) || currencyWords.has(tokens[index]);
+          if (!hasCurrency && !hasTransactionContext) continue;
+          candidates.push({ value, hasCurrency, consumed, start });
+        }
+        if (!candidates.length) return 0;
+        candidates.sort((a, b) => Number(b.hasCurrency) - Number(a.hasCurrency) || b.consumed - a.consumed || (type === 'sale' ? b.start - a.start : a.start - b.start));
+        return candidates[0].value;
+      }
       function parseEntry(raw) {
         const source = normalizeDigits(raw).trim();
         const lower = source.toLocaleLowerCase();
-        const payment = /\b(payment|paid|received|repaid|gave|sent|vasool|jama|collected)\b|de diye|mil gaye|दिए|दिये|दिले|जमा/u.test(lower);
-        const credit = /\b(udhaar|credit|loan|borrow|owe|baaki|baki)\b|उधार|उधारी|बाकी|बकाया/u.test(lower);
+        const credit = /\b(udhaar|credit|loan|borrow|borrowed|borrowing|lend|lent|owe|owes|owing|baaki|baki)\b|उधार|उधारी|बाकी|बकाया/u.test(lower);
+        const explicitPayment = /\b(payment|paid|received|repaid|vasool|jama|collected)\b|de diye|mil gaye|दिए|दिये|दिले|जमा/u.test(lower);
+        const genericTransfer = /\b(gave|sent)\b/u.test(lower);
+        const payment = explicitPayment || (genericTransfer && !credit);
         const type = payment ? 'payment' : credit ? 'credit' : 'sale';
-        const explicit = source.match(/(?:₹|rs\.?|rupees?|rupaye|रुपये|रुपए|रु\.?)\s*([\d,]+)/iu) || source.match(/([\d,]+)\s*(?:rs\.?|rupees?|rupaye|रुपये|रुपए|रु\.?)/iu);
+        const explicit = source.match(/(?:₹|rs\.?|rupees?|rupaye|rupaya|rupiya|रुपये|रुपए|रु\.?)\s*([\d,]+)/iu) || source.match(/([\d,]+)\s*(?:rs\.?|rupees?|rupaye|rupaya|rupiya|रुपये|रुपए|रु\.?)/iu);
         let amount = explicit ? Number((explicit[1] || explicit[2] || '').replace(/,/g, '')) : 0;
+        if (!amount) amount = parseSpokenAmount(source, type);
         if (!amount) {
           const nums = [...source.matchAll(/\d[\d,]*/g)].map((match) => Number(match[0].replace(/,/g, ''))).filter((n) => Number.isFinite(n) && n > 0);
           if (nums.length) amount = type === 'sale' ? nums[nums.length - 1] : nums[0];
@@ -660,11 +732,53 @@
         $('draftCustomerWrap').hidden = type === 'sale';
         $('draftDueWrap').hidden = type !== 'credit';
       }
+      function spokenDraftSummary(parsed) {
+        const language = $('voiceLanguage').value;
+        const amount = money(parsed.amount);
+        const customer = parsed.customer || (language === 'hi-IN' ? 'ग्राहक' : language === 'mr-IN' ? 'ग्राहक' : 'the customer');
+        const due = parsed.dueDate ? fmtDate(parsed.dueDate, { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+        if (language === 'hi-IN') {
+          const kind = parsed.type === 'credit' ? 'उधार' : parsed.type === 'payment' ? 'भुगतान' : 'बिक्री';
+          const detail = parsed.type === 'sale' ? `${amount} की बिक्री` : `${customer} के लिए ${amount} का ${kind}`;
+          return `मैंने ${detail} सुना${due ? `, ${due} को याद दिलाना है` : ''}। कृपया विवरण जांचें। पुष्टि करने तक कुछ भी सेव नहीं होगा।`;
+        }
+        if (language === 'mr-IN') {
+          const kind = parsed.type === 'credit' ? 'उधार' : parsed.type === 'payment' ? 'पेमेंट' : 'विक्री';
+          const detail = parsed.type === 'sale' ? `${amount} ची विक्री` : `${customer} साठी ${amount} चे ${kind}`;
+          return `मी ${detail} ऐकलं${due ? `, ${due} रोजी आठवण` : ''}. कृपया तपासा. तुम्ही पुष्टी करेपर्यंत काहीही सेव्ह होणार नाही.`;
+        }
+        const kind = parsed.type === 'credit' ? 'udhaar entry' : parsed.type === 'payment' ? 'payment received' : 'sale';
+        const person = parsed.type === 'sale' ? '' : ` for ${customer}`;
+        return `I heard a ${kind} of ${amount}${person}${due ? `, reminder ${due}` : ''}. Please check the details. Nothing is saved until you confirm.`;
+      }
+      function spokenSavedSummary(entry) {
+        const language = $('voiceLanguage').value;
+        const amount = money(entry.amount);
+        const due = entry.dueDate ? fmtDate(entry.dueDate, { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+        if (language === 'hi-IN') {
+          if (entry.type === 'credit') return `${entry.customer} के लिए ${amount} का उधार सेव हो गया${due ? `। ${due} को याद दिलाना है` : ''}।`;
+          if (entry.type === 'payment') return `${entry.customer} से ${amount} का भुगतान दर्ज हो गया।`;
+          return `${amount} की बिक्री दर्ज हो गई।`;
+        }
+        if (language === 'mr-IN') {
+          if (entry.type === 'credit') return `${entry.customer} साठी ${amount} ची उधारी सेव्ह झाली${due ? `। ${due} रोजी आठवण` : ''}.`;
+          if (entry.type === 'payment') return `${entry.customer} कडून ${amount} चा पेमेंट नोंदवला.`;
+          return `${amount} ची विक्री नोंदवली.`;
+        }
+        if (entry.type === 'credit') return `Saved ${amount} udhaar for ${entry.customer}${due ? `, reminder ${due}` : ''}.`;
+        if (entry.type === 'payment') return `Recorded a ${amount} payment from ${entry.customer}.`;
+        return `Recorded a sale of ${amount}.`;
+      }
       function reviewEntry() {
         const raw = $('entryInput').value.trim();
         if (!raw) { showToast('Say or type an entry first.'); $('entryInput').focus(); return; }
         const parsed = parseEntry(raw);
-        if (!parsed.amount || parsed.amount <= 0) { showToast('I couldn’t find an amount. Add the amount, then review again.'); $('entryInput').focus(); return; }
+        if (!parsed.amount || parsed.amount <= 0) {
+          showToast('I couldn’t find an amount. Say the amount in digits or type it, then review again.');
+          $('entryInput').focus();
+          if (voiceRepliesEnabled) speakText('I could not find an amount. Please say the amount clearly or type it. Nothing has been saved.');
+          return;
+        }
         currentDraft = parsed;
         $('draftType').value = parsed.type;
         $('draftAmount').value = parsed.amount;
@@ -675,6 +789,7 @@
         $('draftPanel').hidden = false;
         $('draftPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         if ((parsed.type === 'credit' || parsed.type === 'payment') && !parsed.customer) showToast('Add the customer’s name before saving.');
+        if (voiceRepliesEnabled) speakText(spokenDraftSummary(parsed));
       }
       function saveDraft() {
         const type = $('draftType').value;
@@ -690,51 +805,85 @@
         entries.push(entry); persist(); renderAll();
         $('draftPanel').hidden = true; $('entryInput').value = ''; currentDraft = null;
         showToast(type === 'credit' ? 'Udhaar confirmed and added to the khata.' : type === 'payment' ? 'Payment confirmed and recorded.' : 'Sale confirmed and recorded.');
+        if (voiceRepliesEnabled) speakText(spokenSavedSummary(entry));
       }
       function formatCustomerBalances() {
         return [...balanceMap().values()].sort((a, b) => b.amount - a.amount);
       }
       function answerQuestion(question) {
         const q = question.toLocaleLowerCase();
+        const language = $('voiceLanguage').value;
+        const say = (english, hindi, marathi) => language === 'hi-IN' ? hindi : language === 'mr-IN' ? marathi : english;
         const balances = formatCustomerBalances();
         const totalOwed = balances.reduce((sum, item) => sum + item.amount, 0);
         const todaySales = entries.filter((entry) => entry.type === 'sale' && isToday(entry.createdAt));
         const salesTotal = todaySales.reduce((sum, entry) => sum + Number(entry.amount || 0), 0);
         const dues = dueCustomers().filter((item) => item.dueDate <= startOfToday());
         const dueTotal = dues.reduce((sum, item) => sum + item.amount, 0);
-        if (/\b(who|whom|whose|kaun|kiske|kis ka|kiska)\b|udhaar.*(baaki|pending)|बकाया/u.test(q)) {
-          if (!balances.length) return 'Abhi kisi customer ka udhaar baaki nahi hai.';
-          return `Udhaar baaki hai: ${balances.map((item) => `${item.name} ${money(item.amount)}`).join(', ')}. Total ${money(totalOwed)}.`;
+        const whoQuestion = /\b(who|whom|whose|kaun|kiske|kis ka|kiska)\b|कौन|किसका|किसके|कोण|udhaar.*(baaki|pending)|बकाया/u.test(q);
+        const dueQuestion = /\b(due|overdue|remind|reminder|collect|follow up)\b|aaj.*(dene|vasool|due)|आज.*(देना|वसूल|रिमाइंड)|आज.*(येत|वसूल|देय)|आजचा.*(हिशेब|पाठपुरावा)/u.test(q);
+        const balanceQuestion = /\b(udhaar|outstanding|balance|owed|baaki|baki|total)\b|उधार|उधारी|बाकी|बकाया|थकबाकी/u.test(q);
+        const salesQuestion = /\b(sale|sales|sold|bikri|bika|becha|revenue|income|today|aaj)\b|बिक्री|विक्री/u.test(q);
+        if (whoQuestion) {
+          if (!balances.length) return say('No customer has an outstanding udhaar balance.', 'अभी किसी ग्राहक का उधार बाकी नहीं है।', 'सध्या कोणत्याही ग्राहकाची उधारी बाकी नाही.');
+          const names = balances.map((item) => `${item.name}, ${money(item.amount)}`).join('; ');
+          return say(`Still owed: ${names}. Total ${money(totalOwed)}.`, `उधार बाकी है: ${names}। कुल ${money(totalOwed)}।`, `उधारी बाकी आहे: ${names}. एकूण ${money(totalOwed)}.`);
         }
-        if (/\b(due|overdue|remind|collect|follow up)\b|aaj.*(dene|vasool|due)|आज.*(देना|वसूल)/u.test(q)) {
-          if (!dues.length) return 'Aaj koi udhaar due nahi hai.';
-          return `Aaj ya pehle follow-up: ${dues.map((item) => `${item.name} ${money(item.amount)}`).join(', ')}. Total ${money(dueTotal)}.`;
+        if (dueQuestion) {
+          if (!dues.length) return say('No udhaar is due today.', 'आज कोई उधार बाकी या देय नहीं है।', 'आज कोणतीही उधारी देय नाही.');
+          const names = dues.map((item) => `${item.name}, ${money(item.amount)}`).join('; ');
+          return say(`Follow up today: ${names}. Total ${money(dueTotal)}.`, `आज फॉलो-अप करें: ${names}। कुल ${money(dueTotal)}।`, `आज पाठपुरावा करा: ${names}. एकूण ${money(dueTotal)}.`);
         }
-        if (/\b(udhaar|outstanding|balance|owed|baaki|baki|total)\b|उधार|बाकी/u.test(q)) {
-          return balances.length ? `Kul outstanding udhaar ${money(totalOwed)}, ${balances.length} customers se.` : 'Abhi koi outstanding udhaar nahi hai.';
+        if (balanceQuestion) {
+          if (!balances.length) return say('There is no outstanding udhaar.', 'अभी कोई बकाया उधार नहीं है।', 'सध्या कोणतीही उधारी बाकी नाही.');
+          return say(`Total outstanding is ${money(totalOwed)} from ${balances.length} customers.`, `${balances.length} ग्राहकों से कुल बकाया ${money(totalOwed)} है।`, `${balances.length} ग्राहकांकडून एकूण ${money(totalOwed)} येणे आहे.`);
         }
-        if (/\b(sale|sales|sold|bikri|bika|becha|revenue|income|today|aaj)\b|बिक्री/u.test(q)) {
-          return `Aaj ki recorded bikri ${money(salesTotal)} hai, ${todaySales.length} sale ${todaySales.length === 1 ? 'entry' : 'entries'} se.`;
+        if (salesQuestion) {
+          return say(`Today’s recorded sales are ${money(salesTotal)} from ${todaySales.length} ${todaySales.length === 1 ? 'entry' : 'entries'}.`, `आज की दर्ज बिक्री ${money(salesTotal)} है, ${todaySales.length} एंट्री से।`, `आजची नोंदवलेली विक्री ${money(salesTotal)} आहे, ${todaySales.length} नोंदींमधून.`);
         }
-        return `Abhi ${money(salesTotal)} ki sales aur ${money(totalOwed)} outstanding udhaar recorded hai. Aap sales, udhaar, ya due reminders ke baare mein pooch sakte hain.`;
+        return say(`Today’s sales are ${money(salesTotal)} and outstanding udhaar is ${money(totalOwed)}. You can ask about sales, udhaar, or reminders.`, `आज की बिक्री ${money(salesTotal)} और कुल बकाया उधार ${money(totalOwed)} है। आप बिक्री, उधार या रिमाइंडर पूछ सकते हैं।`, `आजची विक्री ${money(salesTotal)} आणि बाकी उधारी ${money(totalOwed)} आहे. तुम्ही विक्री, उधारी किंवा आठवणींबद्दल विचारू शकता.`);
       }
       function askQuestion(question) {
         const q = question.trim(); if (!q) return;
+        $('questionInput').value = q;
         lastAnswer = answerQuestion(q);
         $('answerText').textContent = lastAnswer;
         $('answerCard').hidden = false;
+        if (voiceRepliesEnabled) speakText(lastAnswer);
       }
-      function speakText(text) {
-        if (!('speechSynthesis' in window) || !text) { showToast('Read aloud is not available in this browser.'); return; }
+      function updateVoiceReplyToggle() {
+        const button = $('voiceReplyToggle');
+        button.setAttribute('aria-pressed', String(voiceRepliesEnabled));
+        button.textContent = voiceRepliesEnabled ? '🔊 Voice replies on' : '🔇 Voice replies off';
+        button.title = voiceRepliesEnabled ? 'Turn spoken responses off' : 'Turn spoken responses on';
+      }
+      function speakText(text, force = false) {
+        if (!text) return false;
+        if (!force && !voiceRepliesEnabled) return false;
+        if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+          showToast('Spoken replies are unavailable in this browser.'); return false;
+        }
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = $('voiceLanguage').value;
+        utterance.rate = 0.96;
         window.speechSynthesis.speak(utterance);
+        return true;
       }
-      function startVoiceEntry() {
+      function startVoiceCapture(target) {
         if (recording && recognition) { recognition.stop(); return; }
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRecognition) { showToast('Voice capture is not supported here—type the phrase instead.'); return; }
+        const isQuestion = target === 'question';
+        const input = isQuestion ? $('questionInput') : $('entryInput');
+        const button = isQuestion ? $('askMicButton') : $('micButton');
+        const SpeechStatus = isQuestion ? $('askVoiceStatus') : $('micStatus');
+        if (!SpeechRecognition) {
+          showToast('Voice capture is not supported here—try Chrome or type the phrase instead.');
+          input.focus(); return;
+        }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        let capturedTranscript = '';
+        let hadRecognitionError = false;
         try {
           recognition = new SpeechRecognition();
           recognition.lang = $('voiceLanguage').value;
@@ -742,33 +891,86 @@
           recognition.interimResults = true;
           recognition.maxAlternatives = 1;
           recognition.onstart = () => {
-            recording = true; $('micButton').classList.add('recording'); $('micButton').setAttribute('aria-label', 'Stop voice entry');
-            $('micLabel').textContent = 'Listening…'; $('micStatus').textContent = 'Speak one entry, then review the draft.';
+            recording = true;
+            button.classList.add('recording');
+            button.setAttribute('aria-pressed', 'true');
+            button.setAttribute('aria-label', isQuestion ? 'Stop listening to your question' : 'Stop voice entry');
+            if (isQuestion) SpeechStatus.textContent = 'Listening… ask a question about sales, udhaar, or reminders.';
+            else { $('micLabel').textContent = 'Listening…'; SpeechStatus.textContent = 'Speak one entry; I’ll read back what I heard.'; }
           };
           recognition.onresult = (event) => {
             let transcript = '';
-            for (let i = event.resultIndex; i < event.results.length; i++) transcript += event.results[i][0].transcript;
-            if (transcript.trim()) $('entryInput').value = transcript.trim();
+            for (let i = 0; i < event.results.length; i++) transcript += `${event.results[i][0].transcript} `;
+            capturedTranscript = transcript.replace(/\s+/g, ' ').trim();
+            if (capturedTranscript) {
+              input.value = capturedTranscript;
+              if (isQuestion) SpeechStatus.textContent = 'I heard your question. Finishing the answer…';
+              else SpeechStatus.textContent = 'I heard you. I’ll read it back before anything is saved.';
+            }
           };
           recognition.onerror = (event) => {
-            const message = event.error === 'not-allowed' ? 'Microphone permission was blocked. You can type the phrase instead.' : 'Could not capture that voice entry. Please try again or type it.';
-            showToast(message);
+            hadRecognitionError = true;
+            const messages = {
+              'not-allowed': 'Microphone access is blocked. Allow it for this site, reload, and try again.',
+              'service-not-allowed': 'This browser blocked its speech service. Try Chrome or type the phrase.',
+              'audio-capture': 'No microphone was found. Check Windows microphone access and the selected input device.',
+              'network': 'The speech service could not connect. Check internet or VPN, then retry.',
+              'no-speech': 'I did not hear speech. Move closer to the microphone and try a short phrase.',
+              'language-not-supported': 'This browser cannot recognize the selected language. Choose another language or type.',
+              'aborted': 'Voice capture stopped.'
+            };
+            showToast(messages[event.error] || `Voice capture error: ${event.error || 'unknown'}. You can type instead.`);
           };
           recognition.onend = () => {
-            recording = false; $('micButton').classList.remove('recording'); $('micButton').setAttribute('aria-label', 'Start voice entry');
-            $('micLabel').textContent = 'Tap to speak'; $('micStatus').textContent = $('entryInput').value.trim() ? 'Phrase captured. Review it before saving.' : 'We’ll make a draft for you to review.';
+            recording = false;
+            button.classList.remove('recording');
+            button.setAttribute('aria-pressed', 'false');
+            button.setAttribute('aria-label', isQuestion ? 'Ask your khata by voice' : 'Start voice entry');
+            if (isQuestion) {
+              if (capturedTranscript) {
+                SpeechStatus.textContent = 'Question captured. Your khata is answering aloud.';
+                askQuestion(capturedTranscript);
+              } else {
+                SpeechStatus.textContent = 'Tap the mic to try again, or type a question.';
+                if (!hadRecognitionError) showToast(/Edg\//i.test(navigator.userAgent) ? 'Edge did not return a transcript. Try this link in Chrome, or type your question.' : 'No transcript came back. Check microphone access, language, and internet, then retry.');
+              }
+            } else {
+              $('micLabel').textContent = 'Tap to speak';
+              if (capturedTranscript) {
+                SpeechStatus.textContent = 'Phrase captured. I’ll read it back; review before saving.';
+                const language = $('voiceLanguage').value;
+                const acknowledgement = language === 'hi-IN' ? `मैंने सुना: ${capturedTranscript}। अब विवरण जांचें। अभी कुछ सेव नहीं हुआ है।` : language === 'mr-IN' ? `मी ऐकलं: ${capturedTranscript}. कृपया तपासा. अजून काहीही सेव्ह झालेलं नाही.` : `I heard: ${capturedTranscript}. Tap Review entry to check it. Nothing has been saved.`;
+                if (voiceRepliesEnabled) speakText(acknowledgement);
+              } else {
+                SpeechStatus.textContent = 'I’ll read back what I heard; you confirm before saving.';
+                if (!hadRecognitionError) showToast(/Edg\//i.test(navigator.userAgent) ? 'Edge did not return a transcript. Try this link in Chrome, or type the phrase.' : 'No transcript came back. Check microphone access, language, and internet, then retry.');
+              }
+            }
           };
           recognition.start();
         } catch (error) {
-          recording = false; showToast('Voice capture could not start. Type the phrase instead.');
+          recording = false;
+          button.classList.remove('recording');
+          button.setAttribute('aria-pressed', 'false');
+          showToast('Voice capture could not start. Check this site’s microphone permission or type instead.');
         }
       }
+      function startVoiceEntry() { startVoiceCapture('entry'); }
+      function startVoiceQuestion() { startVoiceCapture('question'); }
 
       $('reviewButton').addEventListener('click', reviewEntry);
       $('saveButton').addEventListener('click', saveDraft);
       $('cancelDraftButton').addEventListener('click', () => { $('draftPanel').hidden = true; $('entryInput').focus(); });
       $('draftType').addEventListener('change', updateDraftFields);
       $('micButton').addEventListener('click', startVoiceEntry);
+      $('askMicButton').addEventListener('click', startVoiceQuestion);
+      $('voiceReplyToggle').addEventListener('click', () => {
+        voiceRepliesEnabled = !voiceRepliesEnabled;
+        try { localStorage.setItem('bolkhata-voice-replies', voiceRepliesEnabled ? 'on' : 'off'); } catch (error) { /* Preference is optional. */ }
+        updateVoiceReplyToggle();
+        if (!voiceRepliesEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+        showToast(voiceRepliesEnabled ? 'Spoken replies are on.' : 'Spoken replies are off.');
+      });
       $('entryInput').addEventListener('keydown', (event) => { if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') reviewEntry(); });
       document.querySelectorAll('.example-chip').forEach((button) => button.addEventListener('click', () => {
         $('entryInput').value = button.dataset.phrase; $('entryInput').focus(); reviewEntry();
@@ -782,13 +984,13 @@
         $('questionInput').value = button.dataset.query; askQuestion(button.dataset.query);
       }));
       $('askForm').addEventListener('submit', (event) => { event.preventDefault(); askQuestion($('questionInput').value); });
-      $('speakAnswerButton').addEventListener('click', () => speakText(lastAnswer));
+      $('speakAnswerButton').addEventListener('click', () => speakText(lastAnswer, true));
       $('resetButton').addEventListener('click', () => {
         if (!window.confirm('Reset this prototype to its fictional sample shop and entries?')) return;
         entries = demoEntries(); persist(); renderAll(); $('answerCard').hidden = true; $('entryInput').value = '';
         showToast('Fictional sample ledger restored.');
       });
-      setTodayLabel(); renderAll();
+      updateVoiceReplyToggle(); setTodayLabel(); renderAll();
     })();
   </script>
 </body>

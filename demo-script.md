@@ -1,6 +1,6 @@
 # BolKhata — YouTube demo script (target: 2:30–2:50)
 
-**Before recording:** use the real app served by Docker Compose at `http://localhost:3000`. Test microphone permissions and the chosen language in the same browser/device. Use only the fictional sample shop and names. Keep the webcam optional; show the product and the spoken interaction clearly.
+**Before recording:** use the public HTTPS deployment in Chrome (or Docker Compose at `http://localhost:3000` if Chrome can reach the local app). Test microphone permission and browser speech output on the recording device. Use only the fictional sample shop and names. Keep the webcam optional; show the spoken interaction clearly.
 
 ## 0:00–0:20 — Problem and user
 
@@ -12,25 +12,23 @@
 
 **Say aloud into the app:** “Rafiq ko 500 rupaye udhaar, Friday ko yaad dilana.”
 
-**Show:** the captured phrase and editable confirmation. Point out the entry type, customer, amount, and reminder date. If recognition is imperfect, correct it on screen before saving.
+**Show:** the app reads back the captured phrase. Click **Review entry** and let BolKhata speak the proposed type, customer, amount, and reminder date. If recognition is imperfect, correct the editable fields before saving.
 
-**Say:** “BolKhata does not save the entry silently. The seller reviews the details first.”
+**Say:** “BolKhata reads the draft back, but never saves silently. The seller checks and confirms first.”
 
-Click **Confirm & save**. Show the updated outstanding amount, the reminder, and the recent activity row.
+Click **Confirm & save**. Let the spoken receipt play, then show the updated outstanding amount, reminder, and recent activity row.
 
-## 1:15–1:50 — Retrieve the balance
+## 1:15–1:50 — Talk to the khata
 
-Use **Ask your khata** and ask: “Who still owes me money?”
+Use the small microphone in **Ask your khata** and ask: “Who still owes me money?” Let BolKhata answer out loud from the saved ledger. If the mic is unavailable, type the question and use **Read aloud**.
 
-**Say:** “The useful result is not just transcription: the saved credit can be found again without searching through a notebook.”
-
-Show the answer and, if available, click **Read aloud**.
+**Say:** “The seller can ask naturally and hear a short answer, instead of searching through a notebook.”
 
 ## 1:50–2:15 — Show fallback and trust
 
-If practical, demonstrate the typed fallback with a fictional phrase, or point to it without adding a second example. Mention that unclear details can be corrected before confirmation.
+Point out the **Voice replies on/off** control and the typed fallback. Mention that unclear details can be corrected before confirmation.
 
-**Say:** “Speech recognition depends on the browser and language service, so this prototype has a typed fallback. Ledger entries stay in browser storage; this is a demo, not production bookkeeping.”
+**Say:** “Speech recognition depends on the browser and language service, so there is a typed fallback. Spoken replies use the browser’s voice, and ledger entries stay in browser storage. This is a demo, not production bookkeeping.”
 
 ## 2:15–2:40 — Close
 

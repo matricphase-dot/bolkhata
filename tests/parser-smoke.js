@@ -69,6 +69,53 @@ const tests = [
       assert.equal(entry.amount, 30);
     },
   },
+  {
+    name: 'Natural English amount words and customer phrasing',
+    phrase: 'Rafiq owes five hundred rupees, remind me Friday',
+    check: (entry) => {
+      assert.equal(entry.type, 'credit');
+      assert.equal(entry.amount, 500);
+      assert.equal(entry.customer, 'Rafiq');
+      assert.ok(entry.dueDate);
+    },
+  },
+  {
+    name: 'Spoken Hinglish amount words',
+    phrase: 'Rafiq ko paanch sau rupaye udhaar, Friday ko yaad dilana',
+    check: (entry) => {
+      assert.equal(entry.type, 'credit');
+      assert.equal(entry.amount, 500);
+      assert.equal(entry.customer, 'Rafiq');
+      assert.ok(entry.dueDate);
+    },
+  },
+  {
+    name: 'Spoken Hindi amount words',
+    phrase: 'राहुल को पाँच सौ रुपये उधार, शुक्रवार को याद दिलाना',
+    check: (entry) => {
+      assert.equal(entry.type, 'credit');
+      assert.equal(entry.amount, 500);
+      assert.equal(entry.customer, 'राहुल');
+      assert.ok(entry.dueDate);
+    },
+  },
+  {
+    name: 'Credit intent is not mistaken for payment when user says gave',
+    phrase: 'I gave Rafiq five hundred rupees on credit, Friday reminder',
+    check: (entry) => {
+      assert.equal(entry.type, 'credit');
+      assert.equal(entry.amount, 500);
+      assert.equal(entry.customer, 'Rafiq');
+      assert.ok(entry.dueDate);
+    },
+  },
+  {
+    name: 'Non-transaction spoken words are not mistaken for an amount',
+    phrase: 'One two three',
+    check: (entry) => {
+      assert.equal(entry.amount, 0);
+    },
+  },
 ];
 
 for (const test of tests) {

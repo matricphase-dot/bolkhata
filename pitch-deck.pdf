@@ -16,7 +16,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
 endobj
 6 0 obj
-<< /Length 1287 >>
+<< /Length 1290 >>
 stream
 q 0.080 0.310 0.230 rg 0 0 960 540 re f Q
 q 0.100 0.360 0.270 rg 720 0 240 540 re f Q
@@ -30,7 +30,7 @@ BT /F2 21 Tf 0.910 0.960 0.900 rg 1 0 0 1 64 323 Tm (and tiny shops.) Tj ET
 BT /F2 9 Tf 0.820 0.940 0.630 rg 1 0 0 1 64 260 Tm (THEME) Tj ET
 BT /F2 14 Tf 1.000 1.000 1.000 rg 1 0 0 1 64 240 Tm (Livelihoods and small business) Tj ET
 BT /F2 9 Tf 0.820 0.940 0.630 rg 1 0 0 1 64 188 Tm (ONE CORE FLOW) Tj ET
-BT /F2 15 Tf 1.000 1.000 1.000 rg 1 0 0 1 64 164 Tm (SPEAK  ->  REVIEW  ->  CONFIRM  ->  RECALL) Tj ET
+BT /F2 15 Tf 1.000 1.000 1.000 rg 1 0 0 1 64 164 Tm (SPEAK  ->  READ BACK  ->  CONFIRM  ->  RECALL) Tj ET
 BT /F1 10 Tf 0.800 0.890 0.820 rg 1 0 0 1 64 109 Tm (A prototype concept. User interviews and pilot outcomes are not yet) Tj ET
 BT /F1 10 Tf 0.800 0.890 0.820 rg 1 0 0 1 64 95 Tm (claimed.) Tj ET
 q 0.280 0.440 0.350 RG 0.7 w 56 40 m 904 40 l S Q
@@ -86,7 +86,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
 endobj
 10 0 obj
-<< /Length 3189 >>
+<< /Length 3168 >>
 stream
 q 0.960 0.970 0.940 rg 0 0 960 540 re f Q
 BT /F2 9 Tf 0.130 0.420 0.300 rg 1 0 0 1 58 493 Tm (02  /  THE PRODUCT) Tj ET
@@ -98,34 +98,34 @@ q 0.130 0.420 0.300 rg 58 418 196 5 re f Q
 BT /F2 14 Tf 0.100 0.170 0.140 rg 1 0 0 1 76 392 Tm (1. Speak) Tj ET
 BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 75 367 Tm (Say: 'Rafiq ko 500 rupaye) Tj ET
 BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 75 351 Tm (udhaar, Friday ko yaad) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 75 335 Tm (dilana.' Use the mic or) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 75 319 Tm (the typed fallback.) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 75 335 Tm (dilana.' BolKhata reads) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 75 319 Tm (the phrase back.) Tj ET
 q 1.000 1.000 1.000 rg 274 181 196 242 re f Q
 q 0.870 0.900 0.860 RG 0.8 w 274 181 196 242 re S Q
 q 0.130 0.420 0.300 rg 274 418 196 5 re f Q
 BT /F2 14 Tf 0.100 0.170 0.140 rg 1 0 0 1 292 392 Tm (2. Review) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 291 367 Tm (Show entry type, customer,) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 291 351 Tm (amount and reminder date) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 291 335 Tm (in an editable) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 291 319 Tm (confirmation. Ask if a key) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 291 303 Tm (field is missing.) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 291 367 Tm (Hear and edit the type,) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 291 351 Tm (customer, amount and) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 291 335 Tm (reminder date. Nothing is) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 291 319 Tm (saved until the seller) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 291 303 Tm (confirms.) Tj ET
 q 1.000 1.000 1.000 rg 490 181 196 242 re f Q
 q 0.870 0.900 0.860 RG 0.8 w 490 181 196 242 re S Q
 q 0.130 0.420 0.300 rg 490 418 196 5 re f Q
 BT /F2 14 Tf 0.100 0.170 0.140 rg 1 0 0 1 508 392 Tm (3. Confirm) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 507 367 Tm (Only after confirmation,) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 507 351 Tm (save the entry in this) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 507 335 Tm (browser and update the) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 507 319 Tm (outstanding balance and) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 507 303 Tm (reminder list.) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 507 367 Tm (Save only after) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 507 351 Tm (confirmation. BolKhata) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 507 335 Tm (speaks a receipt, then) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 507 319 Tm (updates the local balance) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 507 303 Tm (and reminders.) Tj ET
 q 1.000 1.000 1.000 rg 706 181 196 242 re f Q
 q 0.870 0.900 0.860 RG 0.8 w 706 181 196 242 re S Q
 q 0.130 0.420 0.300 rg 706 418 196 5 re f Q
 BT /F2 14 Tf 0.100 0.170 0.140 rg 1 0 0 1 724 392 Tm (4. Recall) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 723 367 Tm (Ask 'Who still owes me) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 723 351 Tm (money?' and hear or read a) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 723 335 Tm (short answer from saved) Tj ET
-BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 723 319 Tm (demo entries.) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 723 367 Tm (Ask by voice or text: 'Who) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 723 351 Tm (still owes me money?' Hear) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 723 335 Tm (or read a short ledger) Tj ET
+BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 723 319 Tm (answer.) Tj ET
 q 0.910 0.950 0.880 rg 58 91 844 55 re f Q
 BT /F2 10 Tf 0.080 0.310 0.230 rg 1 0 0 1 76 123 Tm (Trust rule) Tj ET
 BT /F1 11 Tf 0.100 0.170 0.140 rg 1 0 0 1 76 104 Tm (Never silently save an uncertain amount, customer, or due date. Let the seller correct the draft first.) Tj ET
@@ -138,7 +138,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 960 540] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
 endobj
 12 0 obj
-<< /Length 2931 >>
+<< /Length 2598 >>
 stream
 q 0.100 0.170 0.140 rg 0 0 960 540 re f Q
 BT /F2 9 Tf 0.820 0.940 0.630 rg 1 0 0 1 58 493 Tm (03  /  DEPENDENCIES AND TRUST) Tj ET
@@ -149,28 +149,23 @@ BT /F2 9 Tf 0.820 0.940 0.630 rg 1 0 0 1 80 374 Tm (WHAT IT DEPENDS ON) Tj ET
 BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 344 Tm (Client: plain HTML, CSS, and JavaScript, served by Nginx) Tj ET
 BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 328 Tm (in Docker.) Tj ET
 BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 312 Tm () Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 296 Tm (Voice: browser Web Speech recognition when supported; mic) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 280 Tm (permission and network availability may be required.) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 264 Tm () Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 248 Tm (Data: browser localStorage for the prototype. No account,) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 232 Tm (database, paid model, or secret key is needed to open the) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 216 Tm (app.) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 296 Tm (Voice: browser speech recognition and built-in speech) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 280 Tm (synthesis when available; mic permission, language) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 264 Tm (support, and network access can vary.) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 248 Tm () Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 232 Tm (Data: browser localStorage for the prototype. No account,) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 216 Tm (database, paid model, or secret key is needed to open the) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 80 200 Tm (app.) Tj ET
 q 0.150 0.250 0.200 rg 588 130 314 275 re f Q
 BT /F2 9 Tf 0.820 0.940 0.630 rg 1 0 0 1 610 374 Tm (IF SOMETHING FAILS) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 344 Tm (Speech service unavailable? Use) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 328 Tm (the typed fallback.) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 312 Tm () Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 296 Tm (Browser data cleared? Demo entries) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 280 Tm (are lost; there is no sync or) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 264 Tm (backup.) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 248 Tm () Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 232 Tm (Misheard money detail? Read it) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 216 Tm (back, require confirmation, and) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 200 Tm (allow correction.) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 184 Tm () Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 168 Tm (Privacy: browser speech may use) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 152 Tm (the browser's network service. Use) Tj ET
-BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 136 Tm (fictional demo data only.) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 344 Tm (- Speech fails? Type an entry or) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 328 Tm (question; answers stay visible.) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 312 Tm (- Data cleared? Demo entries are) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 296 Tm (lost; there is no sync or backup.) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 280 Tm (- Misheard? Read back, edit, then) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 264 Tm (confirm.) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 248 Tm (- Transcription may use a browser) Tj ET
+BT /F1 11 Tf 1.000 1.000 1.000 rg 1 0 0 1 610 232 Tm (service; use fictional data only.) Tj ET
 BT /F1 10 Tf 0.770 0.850 0.790 rg 1 0 0 1 58 86 Tm (Scope boundary: not production bookkeeping, payment collection, or financial advice.) Tj ET
 q 0.280 0.440 0.350 RG 0.7 w 56 40 m 904 40 l S Q
 BT /F2 8 Tf 0.780 0.870 0.800 rg 1 0 0 1 58 22 Tm (BOLKHATA  /  ROUND 2 PROTOTYPE) Tj ET
@@ -235,16 +230,16 @@ xref
 0000000264 00000 n 
 0000000366 00000 n 
 0000000502 00000 n 
-0000001840 00000 n 
-0000001976 00000 n 
-0000005136 00000 n 
-0000005273 00000 n 
-0000008514 00000 n 
-0000008652 00000 n 
-0000011635 00000 n 
-0000011773 00000 n 
+0000001843 00000 n 
+0000001979 00000 n 
+0000005139 00000 n 
+0000005276 00000 n 
+0000008496 00000 n 
+0000008634 00000 n 
+0000011284 00000 n 
+0000011422 00000 n 
 trailer
 << /Size 15 /Root 1 0 R >>
 startxref
-15248
+14897
 %%EOF

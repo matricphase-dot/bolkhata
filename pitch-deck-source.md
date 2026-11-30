@@ -16,13 +16,13 @@ Scale reference, not TAM: PIB reported that nearly 63 lakh street vendors had be
 
 ## 3. Product flow
 
-A seller says, “Rafiq ko 500 rupaye udhaar, Friday ko yaad dilana.” BolKhata proposes an entry type, customer, amount, and reminder date. The seller reviews and edits the details. Only after confirmation does the app save to the local ledger. The seller can then ask, “Who still owes me money?” and see the outstanding balance.
+A seller says, “Rafiq ko paanch sau rupaye udhaar, Friday ko yaad dilana.” BolKhata reads back the captured phrase, proposes an entry type, customer, amount, and reminder date, and speaks the proposed details. The seller reviews and edits them. Only after confirmation does the app save to the local ledger and speak a short receipt. The seller can ask, “Who still owes me money?” by voice or text and hear or read the answer.
 
 The product does not silently save unclear entries. This prototype does not process payments, collect debt, or provide financial advice.
 
 ## 4. Dependencies and failure plan
 
-The app is static HTML, CSS, and JavaScript served with Nginx in Docker Compose. It needs no backend, environment variables, secret keys, or paid API to open. Voice capture uses browser Web Speech recognition when available; browser, language, accent, microphone permission, and network support can vary. If speech fails, the interface offers a typed fallback. Transaction data uses browser localStorage only: there is no sync or backup, and clearing browser data removes demo entries. The browser speech service may process audio through its own network service, so the demo uses fictional data. The main risk is a misheard name, amount, or date; the mitigation is read-back, confirmation, and easy correction.
+The app is static HTML, CSS, and JavaScript served with Nginx in Docker Compose. It needs no backend, environment variables, secret keys, or paid API to open. Voice capture uses browser Web Speech recognition, and spoken replies use built-in browser speech synthesis; browser, language, accent, microphone permission, available voices, and network support can vary. If speech recognition fails, entries and questions can be typed and answers remain visible. Transaction data uses browser localStorage only: there is no sync or backup, and clearing browser data removes demo entries. The browser speech service may process audio through its own network service, so the demo uses fictional data. The main risk is a misheard name, amount, or date; the mitigation is spoken read-back, editable review, explicit confirmation, and easy correction.
 
 ## 5. Launch plan and measures
 

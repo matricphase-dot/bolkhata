@@ -1,6 +1,6 @@
 # BolKhata — Round 2 pitch deck source
 
-This is the editable source for `pitch-deck.pdf`. The phone-first launch and QR-speaker expansion below are a **proposed roadmap**. Seller interviews, a production mobile app, payment integration, hardware, partnerships, pricing, and pilot outcomes are not yet claimed as completed or secured.
+This is the editable source for `pitch-deck.pdf`. The cover QR and clickable QR area open the public live prototype: https://bolkhata-dusky.vercel.app/. The phone-first launch and QR-speaker expansion below are a **proposed roadmap**. Seller interviews, a production mobile app, payment integration, hardware, partnerships, pricing, and pilot outcomes are not yet claimed as completed or secured.
 
 ## 1. BolKhata
 

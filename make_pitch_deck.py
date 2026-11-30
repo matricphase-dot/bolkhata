@@ -5,6 +5,43 @@ import textwrap
 
 OUT = Path(__file__).with_name("pitch-deck.pdf")
 W, H = 960, 540
+QR_URL = "https://bolkhata-dusky.vercel.app/"
+# QR Code matrix for QR_URL (OpenCV-encoded and decoder-verified); update both together if the URL changes.
+QR_MATRIX = (
+    "000000000000000000000000000000000",
+    "000000000000000000000000000000000",
+    "001111111010101111011100111111100",
+    "001000001001111100101000100000100",
+    "001011101011100000100100101110100",
+    "001011101011101011010110101110100",
+    "001011101010011010111100101110100",
+    "001000001000110101111110100000100",
+    "001111111010101010101010111111100",
+    "000000000000101001110110000000000",
+    "001111001010111101111001001110100",
+    "001011100100101111001111111000100",
+    "000010011001111100111000101011000",
+    "001111010101100001001000101000100",
+    "001110001011101010010010000110000",
+    "001011100111011011011100100011100",
+    "001010111010110100110110100011100",
+    "001101110101110011001010010001000",
+    "001000001000101010101001011101000",
+    "000110110101100011000011010111000",
+    "001011011100000111011000010010000",
+    "000011100010110110011000001010000",
+    "001100011101100110011111111110000",
+    "000000000011000000101010001111100",
+    "001111111000100010111110101101000",
+    "001000001001011110101010001100000",
+    "001011101000110001010011111011000",
+    "001011101010110101100111011100100",
+    "001011101010101010101010010010100",
+    "001000001010101100101011000101000",
+    "001111111011110001000011010001000",
+    "000000000000000000000000000000000",
+    "000000000000000000000000000000000",
+)
 
 COLORS = {
     "ink": (0.10, 0.17, 0.14),
@@ -51,6 +88,21 @@ class Canvas:
     def line(self, x1, y1, x2, y2, color, width=1):
         r, g, b = color
         self.parts.append(f"q {r:.3f} {g:.3f} {b:.3f} RG {width} w {x1} {y1} m {x2} {y2} l S Q")
+
+    def qr_code(self, x, y, size, matrix=QR_MATRIX, quiet_modules=4):
+        """Draw a high-contrast, vector QR code with a scanner-safe quiet zone."""
+        rows = tuple(matrix)
+        count = len(rows)
+        if not count or any(len(row) != count or set(row) - {"0", "1"} for row in rows):
+            raise ValueError("QR matrix must be a square grid of zeroes and ones")
+        module = size / (count + 2 * quiet_modules)
+        self.rect(x, y, size, size, COLORS["white"])
+        for row_index, row in enumerate(rows):
+            for col_index, bit in enumerate(row):
+                if bit == "1":
+                    module_x = x + (quiet_modules + col_index) * module
+                    module_y = y + size - (quiet_modules + row_index + 1) * module
+                    self.rect(module_x, module_y, module, module, (0.0, 0.0, 0.0))
 
     def text(self, x, y, value, size=12, color=None, bold=False):
         color = color or COLORS["ink"]
@@ -112,6 +164,11 @@ def build_slides():
     c.rect(748, 82, 160, 3, COLORS["mint"])
     c.rect(748, 97, 120, 3, (0.35, 0.65, 0.43))
     c.rect(748, 112, 82, 3, (0.44, 0.70, 0.48))
+    c.rect(742, 220, 196, 238, COLORS["white"])
+    c.text(758, 441, "LIVE PROTOTYPE", size=9, color=COLORS["green"], bold=True)
+    c.qr_code(758, 270, 164)
+    c.text(758, 252, "SCAN TO TRY", size=8, color=COLORS["green"], bold=True)
+    c.text(758, 236, "bolkhata-dusky.vercel.app", size=7, color=COLORS["muted"])
     c.label(62, 474, "Build for Bharat  /  Round 2", COLORS["mint"])
     c.text(62, 395, "BolKhata", size=54, color=COLORS["white"], bold=True)
     c.paragraph(64, 352, "A voice-first daily khata for street vendors and tiny shops.", width=46, size=21, color=(0.91, 0.96, 0.90), leading=29, bold=True)
@@ -220,6 +277,7 @@ def write_pdf(slides, out_path):
     objects = []
     objects.append(b"<< /Type /Catalog /Pages 2 0 R >>")
     page_ids = [5 + i * 2 for i in range(len(slides))]
+    link_annotation_id = 5 + 2 * len(slides)
     kids = " ".join(f"{pid} 0 R" for pid in page_ids)
     objects.append(f"<< /Type /Pages /Kids [{kids}] /Count {len(slides)} >>".encode("ascii"))
     objects.append(b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>")
@@ -231,13 +289,22 @@ def write_pdf(slides, out_path):
         stream = canvas.bytes()
         page = (
             f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {W} {H}] "
-            f"/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents {content_id} 0 R >>"
+            f"/Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents {content_id} 0 R"
+            + (f" /Annots [{link_annotation_id} 0 R]" if index == 0 else "")
+            + " >>"
         ).encode("ascii")
         content = f"<< /Length {len(stream)} >>\nstream\n".encode("ascii") + stream + b"endstream"
         while len(objects) < page_id - 1:
             objects.append(b"<< >>")
         objects.append(page)
         objects.append(content)
+
+    if len(objects) + 1 != link_annotation_id:
+        raise ValueError("Unexpected PDF object numbering for the prototype link")
+    objects.append(
+        f"<< /Type /Annot /Subtype /Link /Rect [758 270 922 434] /Border [0 0 0] "
+        f"/A << /S /URI /URI ({pdf_escape(QR_URL)}) >> >>".encode("ascii")
+    )
 
     data = bytearray(b"%PDF-1.4\n%BolKhata text-first deck\n")
     offsets = [0]
